@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Starry Night & Our Universe — Happy 7 Months Anniversary, Dhana ❤️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Elegant Editorial Serif & Modern Sans-Serif Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            cursive: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            void: '#050714',
+            midnight: '#0B1026',
+            indigoDeep: '#15193B',
+            roseGold: '#F4B8B8',
+            starGold: '#FFE49E',
+            nebulaPink: '#D96B98',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #050714;
+      color: #F8F4FF;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Deep Cosmic Nebula Backdrop */
+    .cosmic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(217, 107, 152, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(88, 70, 185, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(244, 184, 184, 0.14) 0%, transparent 52%),
+        radial-gradient(ellipse at center, #0E1433 0%, #050714 100%);
+      pointer-events: none;
+    }
+
+    /* Fullscreen Starfield & Shooting Star Canvas */
+    #cosmosCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Interactive Constellation SVG Layer */
+    #constellationSvg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Glowing Constellation Line Transitions */
+    .constellation-line {
+      stroke: rgba(255, 228, 158, 0.22);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 5;
+      transition: stroke 0.7s ease, stroke-width 0.7s ease, filter 0.7s ease;
+    }
+
+    .constellation-line.lit {
+      stroke: rgba(255, 228, 158, 0.85);
+      stroke-width: 2.2;
+      stroke-dasharray: none;
+      filter: drop-shadow(0 0 6px rgba(255, 228, 158, 0.8));
+    }
+
+    /* Star Node Interactive Styling */
+    .star-node-group {
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .star-node-group:hover {
+      transform: scale(1.12);
+    }
+
+    .star-halo {
+      animation: starPulse 3.2s ease-in-out infinite;
+    }
+
+    .star-node-group:nth-child(even) .star-halo {
+      animation-delay: 1.4s;
+    }
+
+    @keyframes starPulse {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.92);
+      }
+      50% {
+        opacity: 0.85;
+        transform: scale(1.22);
+      }
+    }
+
+    /* Frosted Celestial Glass Card */
+    .celestial-glass {
+      background: linear-gradient(155deg, rgba(19, 25, 62, 0.82) 0%, rgba(10, 14, 36, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 228, 158, 0.25);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.7),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .celestial-glass-gold {
+      background: linear-gradient(155deg, rgba(35, 22, 54, 0.88) 0%, rgba(13, 16, 40, 0.95) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 228, 158, 0.55);
+      box-shadow:
+        0 0 45px rgba(217, 107, 152, 0.25),
+        0 25px 65px rgba(0, 0, 0, 0.8),
+        inset 0 1px 2px rgba(255, 228, 158, 0.3);
+    }
+
+    /* Modal Smooth Entry */
+    @keyframes celestialAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-celestial-in {
+      animation: celestialAppear 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Lock Screen Wrong Password Shake */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .animate-shake {
+      animation: gentleShake 0.42s ease-in-out;
+    }
+
+    /* Moonlit Love Letter Envelope & Line Reveal */
+    .moonlit-letter-card {
+      background: linear-gradient(155deg, rgba(28, 22, 58, 0.78) 0%, rgba(12, 16, 40, 0.9) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(244, 184, 184, 0.35);
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.65),
+        0 0 35px rgba(217, 107, 152, 0.16),
+        inset 0 1px 1px rgba(255, 228, 158, 0.22);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .moonlit-letter-card:hover {
+      border-color: rgba(255, 228, 158, 0.6);
+      box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.75),
+        0 0 45px rgba(255, 228, 158, 0.22),
+        inset 0 1px 2px rgba(255, 228, 158, 0.35);
+    }
+
+    .letter-paragraph {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .letter-paragraph.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatWhisper {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .animate-whisper {
+      animation: floatWhisper 4.2s ease-in-out infinite;
+    }
+
+    /* Infinity Pulse Glow */
+    @keyframes infinityPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px rgba(255, 228, 158, 0.55));
+      }
+      50% {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 24px rgba(217, 107, 152, 0.85));
+      }
+    }
+
+    .infinity-glow {
+      animation: infinityPulse 3.4s ease-in-out infinite;
+    }
+
+    /* Candle Flame Flicker & Cake Slice Animation */
+    @keyframes candleFlicker {
+      0%, 100% {
+        transform: scale(1) rotate(-2deg);
+        opacity: 0.95;
+      }
+      50% {
+        transform: scale(1.14) rotate(2deg);
+        opacity: 1;
+      }
+    }
+
+    .candle-flame {
+      animation: candleFlicker 0.9s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .candle-flame.blown-out {
+      opacity: 0 !important;
+      transform: scale(0) !important;
+      transition: all 0.45s ease;
+    }
+
+    .cake-slice-group {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cake-slice-group.cut {
+      transform: translate(24px, 14px) rotate(6deg);
+    }
+
+    /* Subtle Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050714;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 228, 158, 0.3);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-nebulaPink/40 selection:text-starGold">
+
+  <!-- Deep Space Gradient Backdrop -->
+  <div class="cosmic-bg"></div>
+
+  <!-- Twinkling Stars, Nebula Dust & Shooting Stars Canvas -->
+  <canvas id="cosmosCanvas"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- ROYAL COSMIC PASSWORD GATE (Password: 0831Dhana)                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="passwordLockGate"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-void/90 backdrop-blur-xl transition-opacity duration-700"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lockGateHeading"
+  >
+    <div
+      id="lockCardPanel"
+      class="w-full max-w-md celestial-glass-gold rounded-3xl p-7 sm:p-9 text-center relative overflow-hidden animate-celestial-in"
+    >
+      <!-- Ambient Corner Glows -->
+      <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-nebulaPink/25 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-starGold/20 blur-3xl pointer-events-none"></div>
+
+      <!-- Crown & Lock Emblem -->
+      <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-nebulaPink/35 via-indigoDeep to-starGold/25 border-2 border-starGold/65 shadow-[0_0_35px_rgba(255,228,158,0.4)] flex items-center justify-center text-3xl mb-4">
+        🔐
+      </div>
+
+      <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-roseGold font-semibold">
+        Private Universe • A ❤️ F
+      </span>
+
+      <h2
+        id="lockGateHeading"
+        class="font-serif italic text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-starGold via-roseGold to-starGold mt-1.5"
+      >
+        Sirf Meri Dhana Ke Liye ✨
+      </h2>
+
+      <p class="text-xs sm:text-sm text-indigo-100/85 mt-2.5 leading-relaxed">
+        Meri pyari <span class="text-starGold font-semibold">Dhana</span>, is universe ke andar tumhare <span class="text-roseGold font-semibold">Bacha</span> ne ek khaas 7-Month Anniversary surprise chhupaya hai. Unlock karne ke liye apna secret password daalo 💖
+      </p>
+
+      <!-- Password Form -->
+      <form id="unlockUniverseForm" class="mt-5 space-y-3.5 text-left" autocomplete="off">
+        <div>
+          <label for="secretPasswordInput" class="block text-xs font-semibold text-starGold mb-1.5">
+            🗝️ Enter Secret Password:
+          </label>
+          <div class="relative flex items-center">
+            <input
+              id="secretPasswordInput"
+              type="password"
+              placeholder="Enter password..."
+              required
+              class="w-full rounded-2xl bg-black/50 border border-starGold/45 pl-4 pr-12 py-3 text-sm text-white placeholder-indigo-200/40 focus:outline-none focus:border-starGold tracking-wider"
+            />
+            <button
+              id="togglePwdVisibilityBtn"
+              type="button"
+              aria-label="Show or hide password"
+              class="absolute right-3.5 text-sm text-roseGold hover:text-starGold transition cursor-pointer"
+            >
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-roseGold/85 italic text-center">
+          💡 Hint: Tumhara special birthday date (MMDD) + tumhara pyara naam ✨
+        </p>
+
+        <p id="passwordErrorMsg" class="hidden text-xs text-rose-400 font-medium text-center">
+          ❌ Galat password hai meri jaan! Phir se try karo (Hint: 0831 + Naam) 💖
+        </p>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-nebulaPink via-rose-500 to-starGold text-void font-bold text-sm shadow-[0_0_25px_rgba(217,107,152,0.45)] hover:opacity-95 transition active:scale-95 cursor-pointer"
+        >
+          ✨ Unlock Our Universe ❤️
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Foreground Layer (Hidden until password unlocked) -->
+  <div id="mainWebsiteContent" class="hidden relative z-10 min-h-screen flex-col justify-between max-w-5xl mx-auto px-4 py-5 sm:py-7">
+
+    <!-- TOP BAR: Date Monogram & Ambient Starlight Audio Toggle -->
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <!-- Romantic Date & Initials Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-starGold/25 backdrop-blur-md shadow-lg">
+        <span class="text-starGold text-xs">✦</span>
+        <span class="text-[11px] sm:text-xs font-medium tracking-[0.18em] uppercase text-roseGold">
+          30 November • 7 Months of Us • <strong class="text-starGold font-semibold">A ❤️ F</strong>
+        </span>
+      </div>
+
+      <!-- Ambient Starlight Music Toggle -->
+      <button
+        id="musicToggleBtn"
+        type="button"
+        aria-label="Toggle Starlight Music"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-roseGold/35 backdrop-blur-md text-xs font-medium text-starGold shadow-lg transition active:scale-95 cursor-pointer"
+      >
+        <span id="musicBtnIcon">🎵</span>
+        <span id="musicBtnText">Play Starlight Music</span>
+      </button>
+      <audio id="customBgSongAudio" loop class="hidden"></audio>
+    </header>
+
+    <!-- HERO HEADER + CONSTELLATION SKY STAGE -->
+    <main class="flex-1 flex flex-col items-center justify-center my-4 sm:my-6">
+      <!-- Title & Subtitle -->
+      <div class="text-center max-w-2xl mx-auto px-2 mb-3 sm:mb-5">
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-roseGold/85 mb-1.5">
+          Our Universe • Bacha &amp; Dhana
+        </p>
+        <h1 class="font-serif italic font-semibold text-3xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-starGold via-roseGold to-starGold drop-shadow-sm leading-tight">
+          Starry Night &amp; Our Universe
+        </h1>
+        <p class="text-xs sm:text-sm text-indigo-100/80 mt-2 max-w-lg mx-auto leading-relaxed">
+          Meri pyari <span class="text-starGold font-semibold">Dhana</span>, iss aasmaan ke <span class="text-roseGold font-semibold">7 chamakte sitaron</span> mein hamare 7 mahinon ki kahani chhupi hai. Har sitare par tap karo aur apna aasmaan roshan karo ✨
+        </p>
+
+        <!-- Progress & Quick Actions Pill Bar -->
+        <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2.5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigoDeep/75 border border-starGold/25 text-xs text-indigo-100">
+            <span class="text-starGold">★</span>
+            <span><strong id="unlockedCounter" class="text-starGold">0 / 7</strong> Stars Unlocked</span>
+          </div>
+
+          <button
+            id="shootingStarWishBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-nebulaPink/80 to-indigo-600/80 hover:from-nebulaPink hover:to-indigo-500 border border-starGold/35 text-xs font-medium text-white shadow-md transition active:scale-95 cursor-pointer"
+          >
+            <span>🌠</span>
+            <span>Send a Shooting Star</span>
+          </button>
+
+          <a
+            href="#anniversaryCakeSection"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-starGold/20 hover:bg-starGold/30 border border-starGold/45 text-xs font-semibold text-starGold shadow-md transition active:scale-95"
+          >
+            <span>🎂</span>
+            <span>Cut 7-Month Cake</span>
+          </a>
+
+          <button
+            id="openFinaleDirectBtn"
+            type="button"
+            class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-starGold text-void font-semibold text-xs shadow-lg hover:bg-amber-200 transition active:scale-95 cursor-pointer"
+          >
+            <span>👑</span>
+            <span>Open 7th Month Grand Wish</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE 7-STAR HEART/INFINITY CONSTELLATION CANVAS -->
+      <div class="relative w-full max-w-3xl aspect-[4/4.3] sm:aspect-[16/10] max-h-[540px] flex items-center justify-center select-none my-1">
+        <!-- Subtle Center Watermark Monogram -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none opacity-20">
+          <span class="font-cursive text-6xl sm:text-8xl text-starGold">A &amp; F</span>
+          <span class="text-[10px] tracking-[0.35em] uppercase text-roseGold mt-1">30 November</span>
+        </div>
+
+        <!-- SVG Constellation Map (Responsive coordinates 0..800 x 0..520) -->
+        <svg
+          id="constellationSvg"
+          viewBox="0 0 800 520"
+          preserveAspectRatio="xMidYMid meet"
+          aria-label="Interactive 7-Star Constellation of Love"
+        >
+          <defs>
+            <!-- Soft Radial Glow for Stars -->
+            <radialGradient id="starGlowGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE49E" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#F4B8B8" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#D96B98" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="northStarGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+              <stop offset="35%" stop-color="#FFE49E" stop-opacity="0.85" />
+              <stop offset="70%" stop-color="#D96B98" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#D96B98" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Constellation Connecting Lines Group -->
+          <g id="constellationLinesGroup"></g>
+
+          <!-- Constellation Interactive Stars Group -->
+          <g id="constellationStarsGroup"></g>
+        </svg>
+      </div>
+
+      <!-- FLOATING STARLIGHT WHISPER & QUICK LETTER JUMP BAR -->
+      <div class="w-full max-w-2xl mx-auto mt-2 mb-6 flex flex-col items-center gap-3 px-2">
+        <div class="animate-whisper inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.05] border border-starGold/20 text-[11px] sm:text-xs text-indigo-100/85 text-center">
+          <span class="text-starGold">💫</span>
+          <span id="floatingWhisperText" class="italic font-serif text-sm text-roseGold">
+            "Subha ki pehli video call se raat ki aakhri goodnight tak, meri har khushi tum ho..."
+          </span>
+        </div>
+
+        <a
+          href="#specialLoveLetterSection"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-roseGold/20 via-nebulaPink/30 to-starGold/20 hover:from-roseGold/30 hover:to-starGold/30 border border-starGold/40 text-xs sm:text-sm font-medium text-starGold shadow-lg transition active:scale-95"
+        >
+          <span>💌</span>
+          <span>Read My Special Letters For You</span>
+          <span>↓</span>
+        </a>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- CELESTIAL PHOTO MEMORY FRAME (love_image.jpeg)                      -->
+      <!-- =================================================================== -->
+      <section
+        id="ourPhotoMemorySection"
+        aria-label="Our Favourite Photo Memory"
+        class="w-full max-w-2xl mx-auto my-5 px-1"
+      >
+        <div class="celestial-glass-gold rounded-3xl p-5 sm:p-8 text-center relative overflow-hidden">
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-roseGold font-semibold">
+            📸 Hamari Sabse Pyari Tasveer • A ❤️ F
+          </span>
+          <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1">
+            Meri Duniya Ek Frame Mein ✨
+          </h2>
+
+          <!-- Glowing Photo Frame -->
+          <div class="mt-5 max-w-md mx-auto">
+            <div
+              id="lovePhotoFrame"
+              class="relative rounded-2xl p-2 bg-gradient-to-tr from-starGold/60 via-nebulaPink/50 to-starGold/60 shadow-[0_0_40px_rgba(255,228,158,0.28)] group cursor-pointer"
+            >
+              <div class="relative rounded-xl overflow-hidden bg-midnight aspect-[4/5] sm:aspect-[4/4]">
+                <img
+                  id="coupleLovePhoto"
+                  src="love_image.jpeg"
+                  alt="Dhana and Bacha Favourite Memory"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <!-- Subtle Bottom Gradient Vignette -->
+                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-void/90 via-void/40 to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-3 inset-x-3 flex items-center justify-between text-xs">
+                  <span class="px-3 py-1 rounded-full bg-void/75 border border-starGold/40 text-starGold font-medium backdrop-blur-sm">
+                    30 November • 7 Months
+                  </span>
+                  <span class="font-cursive text-2xl text-roseGold drop-shadow">
+                    A ❤️ F
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p class="font-serif italic text-base sm:text-lg text-roseGold mt-3.5 leading-relaxed">
+              "Jab bhi tumhari yaad aati hai, is tasveer ko dekh kar dil ko sukoon mil jaata hai, meri Dhana ❤️"
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- DEDICATED MOONLIT LOVE LETTER 1 ("Subha Se Raat Tak")               -->
+      <!-- =================================================================== -->
+      <section
+        id="specialLoveLetterSection"
+        aria-label="Special Love Letter for Dhana"
+        class="w-full max-w-2xl mx-auto mt-4 mb-6 px-1"
+      >
+        <div class="moonlit-letter-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+          <!-- Decorative Top Moon & Sparkle Emblem -->
+          <div class="flex flex-col items-center text-center mb-5">
+            <div class="w-12 h-12 rounded-full bg-starGold/15 border border-starGold/40 flex items-center justify-center text-xl shadow-md mb-3">
+              🌙
+            </div>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-roseGold font-semibold">
+              Ek Khaas Khat • 7 Months Special
+            </span>
+            <h2
+              id="specialLetterHeading"
+              class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1.5"
+            >
+              Subha Se Raat Tak — Sirf Tum ❤️
+            </h2>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-roseGold/70 to-transparent mt-3"></div>
+          </div>
+
+          <!-- Letter Envelope Cover -->
+          <div id="letterClosedCover" class="text-center py-4 space-y-4">
+            <p class="text-xs sm:text-sm text-indigo-100/85 max-w-md mx-auto leading-relaxed">
+              Meri pyari <span class="text-starGold font-semibold">Dhana</span>, tumhare <span class="text-roseGold font-semibold">Bacha</span> ne dil se ek chhota sa khat likha hai—hamare har din ke sabse pyare hisse ke baare mein. Tap karke kholo...
+            </p>
+            <button
+              id="unsealLetterBtn"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-nebulaPink to-starGold text-void font-bold text-xs sm:text-sm shadow-xl hover:opacity-95 transition active:scale-95 cursor-pointer"
+            >
+              <span>💌</span>
+              <span>Unseal &amp; Read Letter</span>
+            </button>
+          </div>
+
+          <!-- Unsealed Letter Content -->
+          <div id="letterOpenedBody" class="hidden space-y-4 text-left">
+            <p class="font-serif italic text-lg sm:text-xl text-roseGold">
+              Meri Pyaari Dhana,
+            </p>
+
+            <div id="letterParagraphsContainer" class="space-y-3.5 text-sm sm:text-base text-indigo-100/90 leading-relaxed font-light">
+              <!-- Paragraphs injected & animated by JavaScript -->
+            </div>
+
+            <!-- Romantic Signature Footer inside Letter -->
+            <div class="pt-4 mt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-indigo-200/70">Hamesha sirf tumhara,</p>
+                <p class="font-cursive text-3xl text-starGold mt-0.5">
+                  Tumhara Bacha — A <span class="text-rose-400 text-2xl">❤️</span> F
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  id="replayLetterBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-starGold/30 text-xs font-medium text-starGold transition active:scale-95 cursor-pointer"
+                >
+                  <span>✨</span>
+                  <span>Replay Reveal</span>
+                </button>
+                <button
+                  id="letterHeartBurstBtn"
+                  type="button"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-nebulaPink/80 hover:bg-nebulaPink text-xs font-semibold text-white shadow-md transition active:scale-95 cursor-pointer"
+                >
+                  <span>Send Kiss 💖</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- LOVE LETTER 2: "Har Khushi Aur Har Dukh Mujhse Share Karna"         -->
+      <!-- =================================================================== -->
+      <section
+        id="trustAndSharingLetterSection"
+        aria-label="Trust and Sharing Letter for Dhana"
+        class="w-full max-w-2xl mx-auto my-6 px-1"
+      >
+        <div class="celestial-glass-gold rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+          <!-- Decorative Top Emblem -->
+          <div class="flex flex-col items-center text-center mb-5">
+            <div class="w-12 h-12 rounded-full bg-nebulaPink/20 border border-starGold/45 flex items-center justify-center text-xl shadow-md mb-3">
+              🤝
+            </div>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-roseGold font-semibold">
+              Dil Ki Baat • Trust &amp; Saath
+            </span>
+            <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1.5">
+              Har Khushi Aur Har Dukh Mujhse Share Karna ❤️
+            </h2>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-starGold/75 to-transparent mt-3"></div>
+          </div>
+
+          <!-- Sealed Cover -->
+          <div id="trustLetterClosedCover" class="text-center py-4 space-y-4">
+            <p class="text-xs sm:text-sm text-indigo-100/85 max-w-md mx-auto leading-relaxed">
+              Meri jaan <span class="text-starGold font-semibold">Dhana</span>, tumhare <span class="text-roseGold font-semibold">Bacha</span> ka ek aur dil se likha hua khat hai—jo sirf tumhare bharose aur hamare rishte ke liye hai. Tap karke padho...
+            </p>
+            <button
+              id="unsealTrustLetterBtn"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-starGold via-amber-200 to-roseGold text-void font-bold text-xs sm:text-sm shadow-xl hover:opacity-95 transition active:scale-95 cursor-pointer"
+            >
+              <span>💖</span>
+              <span>Read This Special Promise Letter</span>
+            </button>
+          </div>
+
+          <!-- Unsealed Letter Body -->
+          <div id="trustLetterOpenedBody" class="hidden space-y-4 text-left animate-celestial-in">
+            <p class="font-serif italic text-lg sm:text-xl text-roseGold">
+              Meri Pyari Dhana,
+            </p>
+
+            <div class="space-y-3.5 text-sm sm:text-base text-indigo-100/95 leading-relaxed font-light">
+              <p>
+                Aaj main tumhe ek baat bahut dil se kehna chahta hoon, Dhana. Tumhari zindagi mein jo bhi hua ho—chahe woh koi chhoti si khushi ho, koi badi kamyabi ho, ya phir koi dukh, tension, ya kisi baat ka bura laga ho—tum <span class="text-starGold font-semibold">bina kisi jhijhak ke sab kuch mujhe bataya karo</span> ❤️.
+              </p>
+
+              <p>
+                Kabhi bhi apne dil mein yeh mat sochna ki main kya sochunga ya naraz ho jaunga. Main tumhare baare mein <span class="text-roseGold font-semibold">kabhi kuch bhi galat nahi sochunga</span>, meri jaan. Main sirf tumhara lover hi nahi, balki tumhara sabse achha dost, tumhara humdard aur tumhara apna ghar hoon jahan tum bina dare apne dil ka har bojh halka kar sakti ho 🤗💖.
+              </p>
+
+              <p>
+                Jab tum khush hoti ho, toh tumhari hasi mein shaamil ho kar meri khushi dugni ho jaati hai. Aur jab tum udaas ya pareshaan hoti ho, toh main tumhara haath thaam kar tumhari har takleef ko baantna chahta hoon—taaki tumhe kabhi bhi khud ko akela mehsoos na karna pade 🥺❤️‍🩹.
+              </p>
+
+              <p>
+                Isliye aaj mujhse waada karo meri cutiy wifey, ki achha ho ya bura, hasi ho ya aansu—tum har baat sabse pehle apne <span class="text-starGold font-semibold">Bacha</span> ko bataogi. Main hamesha tumhe samjhunga, pyaar karunga aur har haal mein tumhare saath khada rahunga ✨💞.
+              </p>
+            </div>
+
+            <!-- Signature & Interactive Promise Button -->
+            <div class="pt-4 mt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-indigo-200/70">Hamesha tumhare saath,</p>
+                <p class="font-cursive text-3xl text-starGold mt-0.5">
+                  Tumhara Bacha — A <span class="text-rose-400 text-2xl">❤️</span> F
+                </p>
+              </div>
+
+              <button
+                id="dhanaPromiseShareBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-nebulaPink to-rose-600 text-white font-semibold text-xs sm:text-sm shadow-lg hover:opacity-95 transition active:scale-95 cursor-pointer"
+              >
+                <span>🤝</span>
+                <span id="dhanaPromiseBtnText">Promise Bacha, Sab Bataungi ❤️</span>
+              </button>
+            </div>
+            <p id="trustPromiseFeedback" class="text-xs text-roseGold italic hidden text-right"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- LOVE LETTER 3: "Main Sirf Aapka Hoon — Apna Haq Jataya Karo"        -->
+      <!-- =================================================================== -->
+      <section
+        id="haqAndBachaLetterSection"
+        aria-label="Special Letter About Rights and Love for Dhana"
+        class="w-full max-w-2xl mx-auto my-6 px-1"
+      >
+        <div class="moonlit-letter-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+          <!-- Decorative Top Emblem -->
+          <div class="flex flex-col items-center text-center mb-5">
+            <div class="w-12 h-12 rounded-full bg-starGold/15 border border-starGold/45 flex items-center justify-center text-xl shadow-md mb-3">
+              🫰
+            </div>
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-roseGold font-semibold">
+              Sirf Tumhara Bacha • Pura Haq
+            </span>
+            <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1.5">
+              Main Sirf Aapka Hoon — Apna Haq Jataya Karo ❤️
+            </h2>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-roseGold/75 to-transparent mt-3"></div>
+          </div>
+
+          <!-- Sealed Cover -->
+          <div id="haqLetterClosedCover" class="text-center py-4 space-y-4">
+            <p class="text-xs sm:text-sm text-indigo-100/85 max-w-md mx-auto leading-relaxed">
+              Meri jaan <span class="text-starGold font-semibold">Dhana</span>, tumhare <span class="text-roseGold font-semibold">Bacha</span> ne apne dil ka sabse sachcha ehsaas is khat mein likha hai. Tap karke kholo...
+            </p>
+            <button
+              id="unsealHaqLetterBtn"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-nebulaPink to-starGold text-void font-bold text-xs sm:text-sm shadow-xl hover:opacity-95 transition active:scale-95 cursor-pointer"
+            >
+              <span>💌</span>
+              <span>Unseal &amp; Read My Heart</span>
+            </button>
+          </div>
+
+          <!-- Unsealed Letter Content -->
+          <div id="haqLetterOpenedBody" class="hidden space-y-4 text-left animate-celestial-in">
+            <p class="font-serif italic text-lg sm:text-xl text-roseGold">
+              Meri Pyari Dhana,
+            </p>
+
+            <div class="space-y-3.5 text-sm sm:text-base text-indigo-100/95 leading-relaxed font-light">
+              <p>
+                Meri jaan Dhana, main jo bhi hoon, jaisa bhi hoon—<span class="text-starGold font-semibold">sirf aur sirf aapka hoon</span> ❤️. Mujh par aapka poora haq hai, isliye hamesha mujh par apna haq jataya karo.
+              </p>
+
+              <p>
+                Jab aap mujh par gussa hoti ho ya kisi baat se naraz hoti ho, toh Dhana—aap mujhe daanto, maaro, ya jo bhi aapka dil kare woh karo, par <span class="text-roseGold font-semibold">please kabhi mujhse baat karna band mat karna</span> 🥺. Aapki khamoshi mujhse bilkul bardasht nahi hoti, main aapke bina aur aapki baaton ke bina bilkul jee nahi paunga meri jaan.
+              </p>
+
+              <p>
+                Agar mujhse kabhi koi galti ho jaye ya main kuch galat karoon, toh mujh par gussa karo, mujhe samjhao aur daanto—main aapki har ek baat manunga. Aap mujhe seedha bolo ki <em>"yahan mat jao, woh mat karo"</em>, main bina kisi sawaal ke aapki har baat manunga, bas kabhi naraz ho kar baat karna band mat karna 💖.
+              </p>
+
+              <p>
+                Aur ek baat sach kahoon Dhana—aapki woh <span class="text-starGold font-semibold">bachpana bhari pyari harkatein</span> mujhe bahut zyada pasand hain 🥰. Aap mere paas zidd kiya karo, mujhse kaha karo ki <em>"Bacha mujhe yeh chahiye, mujhe woh chahiye"</em>—aapki har chhoti-badi zidd poori karna mujhe sabse zyada khushi deta hai.
+              </p>
+
+              <p>
+                Aakhir mein bas itna hi kahunga meri cutiy wifey, ki main poori tarah se sirf aapka hoon—aap mujhe jo chahe bol sakti ho, daant sakti ho, ya jo chahe kar sakti ho, par <span class="text-roseGold font-semibold">kabhi mujhse baat karna band mat karna🥺 jaana</span>. I love you hamesha ke liye Dhana ♾️❤️.
+              </p>
+            </div>
+
+            <!-- Signature & Interactive Heart Button -->
+            <div class="pt-4 mt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-indigo-200/70">Sirf aur sirf aapka,</p>
+                <p class="font-cursive text-3xl text-starGold mt-0.5">
+                  Tumhara Bacha — A <span class="text-rose-400 text-2xl">❤️</span> F
+                </p>
+              </div>
+
+              <button
+                id="dhanaHaqAcceptBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-starGold via-amber-200 to-roseGold text-void font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 transition active:scale-95 cursor-pointer"
+              >
+                <span>🫰</span>
+                <span id="dhanaHaqBtnText">Promise Bacha, Kabhi Baat Band Nahi Karungi ❤️</span>
+              </button>
+            </div>
+            <p id="haqLetterFeedback" class="text-xs text-roseGold italic hidden text-right"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 2 VERTICAL 9:16 ROMANTIC VIDEO REELS SECTION                        -->
+      <!-- =================================================================== -->
+      <section
+        id="romanticVideosSection"
+        aria-label="Our 3D Love Story Videos"
+        class="w-full max-w-3xl mx-auto my-6 px-1"
+      >
+        <div class="celestial-glass rounded-3xl p-6 sm:p-8 text-center">
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-roseGold font-semibold">
+            🎬 Hamari Kahani • 2 Special Clips
+          </span>
+          <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1">
+            Our 7-Month Love Story Reels ❤️
+          </h2>
+          <p class="text-xs sm:text-sm text-indigo-100/80 mt-1.5 max-w-lg mx-auto">
+            Tumhare <span class="text-starGold font-semibold">Bacha</span> ne tumhare liye yeh 2 khaas videos banaye hain—dono ko play karke dekho, meri <span class="text-roseGold font-semibold">Dhana</span> ✨
+          </p>
+
+          <!-- 2-Column Responsive 9:16 Portrait Video Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-7 max-w-2xl mx-auto mt-6">
+            <!-- Video Reel 1: 3D AI Animated Love Story -->
+            <div class="rounded-2xl bg-white/[0.04] border border-starGold/35 p-4 flex flex-col items-center shadow-lg hover:border-starGold/70 transition">
+              <div class="relative w-full max-w-[250px] aspect-[9/16] rounded-xl overflow-hidden bg-midnight border border-roseGold/30 shadow-inner">
+                <video
+                  id="loveVideoPlayer1"
+                  src="video1.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  class="w-full h-full object-cover"
+                ></video>
+              </div>
+              <span class="mt-3.5 text-[10px] uppercase tracking-[0.2em] text-roseGold font-semibold">
+                Part I • Our 7-Month 3D Story
+              </span>
+              <h3 id="loveVideoTitle1" class="font-serif italic text-xl font-semibold text-starGold mt-0.5">
+                Dooriyan Par Hamesha Kareeb ❤️
+              </h3>
+              <p class="text-xs text-indigo-100/80 mt-1.5 leading-relaxed">
+                Raat ki phone baaton se lekar saath chalne ke khwabon tak—pata bhi nahi chala kab hamare pyaar ko 7 mahine ho gaye, mo cutiy wifey! ✨
+              </p>
+            </div>
+
+            <!-- Video Reel 2: Tumhara Pura Haq Hai Mujhpe -->
+            <div class="rounded-2xl bg-white/[0.04] border border-starGold/35 p-4 flex flex-col items-center shadow-lg hover:border-starGold/70 transition">
+              <div class="relative w-full max-w-[250px] aspect-[9/16] rounded-xl overflow-hidden bg-midnight border border-roseGold/30 shadow-inner">
+                <video
+                  id="loveVideoPlayer2"
+                  src="video2.mp4"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  class="w-full h-full object-cover"
+                ></video>
+              </div>
+              <span class="mt-3.5 text-[10px] uppercase tracking-[0.2em] text-roseGold font-semibold">
+                Part II • Dil Ki Baat
+              </span>
+              <h3 id="loveVideoTitle2" class="font-serif italic text-xl font-semibold text-starGold mt-0.5">
+                Tumhara Poora Haq Hai Mujhpe 🫰❤️
+              </h3>
+              <p class="text-xs text-indigo-100/80 mt-1.5 leading-relaxed">
+                Tere hisse ki saari takleefein main apne sar le loon meri jaan—tu bas hamesha mere hisse ka bhi muskuraya kar, Dhana 🧿🫶
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 7 PROMISES UNDER THE STARS (Interactive Glowing Promise Orbs)       -->
+      <!-- =================================================================== -->
+      <section
+        id="sevenPromisesSection"
+        aria-label="7 Promises Under the Stars"
+        class="w-full max-w-2xl mx-auto my-6 px-1"
+      >
+        <div class="celestial-glass rounded-3xl p-6 sm:p-8 text-center">
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-roseGold font-semibold">
+            ✨ Saat Sitaron Ke Saat Waade
+          </span>
+          <h2 class="font-serif italic text-2xl sm:text-3xl font-semibold text-starGold mt-1">
+            7 Promises Under the Stars
+          </h2>
+          <p class="text-xs text-indigo-100/75 mt-1.5 max-w-md mx-auto">
+            Har chamakte orb par tap karo aur Bacha ke 7 waade dekho jo hamesha Dhana ke saath rahenge ✨
+          </p>
+
+          <!-- 7 Interactive Orbs Row -->
+          <div id="promiseOrbsGrid" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mt-5">
+            <!-- Orbs rendered via JS -->
+          </div>
+
+          <!-- Active Promise Display Card -->
+          <div class="mt-5 rounded-2xl bg-white/[0.05] border border-starGold/30 p-4 sm:p-5 min-h-[96px] flex flex-col items-center justify-center">
+            <span id="activePromiseBadge" class="text-[10px] uppercase tracking-[0.22em] text-roseGold font-semibold mb-1">
+              Promise I • Tap any orb above
+            </span>
+            <p id="activePromiseText" class="font-serif italic text-base sm:text-xl text-starGold leading-relaxed">
+              "Subha ki pehli video call se raat ki goodnight tak, har din tumhe pehle se zyada pyaar karunga."
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SURPRISE GIFT BOX SECTION (Single Exclusive Video Call Gift Pass)   -->
+      <!-- =================================================================== -->
+      <section
+        id="surpriseGiftSection"
+        aria-label="Surprise Gift for Dhana"
+        class="w-full max-w-2xl mx-auto my-6 px-1"
+      >
+        <div class="celestial-glass-gold rounded-3xl p-6 sm:p-9 text-center relative overflow-hidden">
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-roseGold font-semibold">
+            🎁 7th Month Anniversary Special
+          </span>
+          <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1">
+            Surprise Gift — Sirf Meri Dhana Ke Liye
+          </h2>
+
+          <!-- Wrapped 3D Velvet Gift Box State -->
+          <div id="giftBoxClosedView" class="py-7 flex flex-col items-center justify-center space-y-5">
+            <button
+              id="unwrapGiftBtn"
+              type="button"
+              aria-label="Unwrap Anniversary Surprise Gift"
+              class="group relative w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-br from-rose-900 via-nebulaPink/80 to-indigoDeep border-2 border-starGold/70 shadow-[0_0_45px_rgba(255,228,158,0.35)] flex flex-col items-center justify-center transition-transform duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              <!-- Vertical & Horizontal Golden Ribbon -->
+              <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-5 bg-gradient-to-b from-starGold via-amber-300 to-starGold opacity-85 pointer-events-none"></div>
+              <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-5 bg-gradient-to-r from-starGold via-amber-300 to-starGold opacity-85 pointer-events-none"></div>
+              <!-- Center Gift Emblem -->
+              <div class="relative z-10 w-14 h-14 rounded-full bg-void/90 border-2 border-starGold flex items-center justify-center text-2xl shadow-lg group-hover:rotate-6 transition-transform">
+                🎁
+              </div>
+              <span class="relative z-10 mt-2 px-2.5 py-0.5 rounded-full bg-void/85 text-[10px] font-bold tracking-widest uppercase text-starGold border border-starGold/40">
+                A ❤️ F
+              </span>
+            </button>
+
+            <p class="text-xs sm:text-sm text-indigo-100/85 max-w-md mx-auto leading-relaxed">
+              Tumhare <span class="text-starGold font-semibold">Bacha</span> ne is velvet gift box mein tumhare liye ek khaas <span class="text-roseGold font-semibold">Anniversary Gift Pass</span> chhupa kar rakha hai!
+            </p>
+
+            <button
+              id="unwrapGiftCtaBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-starGold via-amber-200 to-roseGold text-void font-bold text-xs sm:text-sm shadow-xl hover:opacity-95 transition active:scale-95 cursor-pointer"
+            >
+              <span>✨</span>
+              <span>Tap to Unwrap Your Anniversary Surprise 🎁</span>
+            </button>
+          </div>
+
+          <!-- Unwrapped Single Exclusive Video Call Gift Pass View -->
+          <div id="giftBoxOpenedView" class="hidden pt-5 space-y-5 animate-celestial-in">
+            <!-- Royal Anniversary Gift Pass Header -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-starGold/15 border border-starGold/45 text-starGold text-[11px] font-semibold tracking-[0.2em] uppercase">
+              <span>👑</span>
+              <span>Royal Anniversary Gift Pass • A ❤️ F</span>
+            </div>
+
+            <!-- Single Featured Exclusive Coupon Card -->
+            <div class="max-w-md mx-auto rounded-3xl bg-gradient-to-br from-[#23153C] via-[#13193E] to-[#1D1230] border-2 border-starGold/70 p-6 sm:p-7 shadow-[0_18px_50px_rgba(217,107,152,0.28)] relative">
+              <!-- Ticket Perforation Notches -->
+              <div class="hidden sm:block absolute top-1/2 -left-3 -translate-y-1/2 w-6 h-6 rounded-full bg-void border-r border-starGold/50"></div>
+              <div class="hidden sm:block absolute top-1/2 -right-3 -translate-y-1/2 w-6 h-6 rounded-full bg-void border-l border-starGold/50"></div>
+
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-starGold/15 border border-starGold/45 flex items-center justify-center text-3xl mb-3 shadow-inner">
+                📹
+              </div>
+
+              <span class="inline-block px-3 py-0.5 rounded-full bg-nebulaPink/25 border border-roseGold/40 text-[10px] uppercase tracking-[0.22em] text-roseGold font-semibold mb-2">
+                Exclusive VIP Pass • Valid Forever
+              </span>
+
+              <h3 id="videoGiftTitle" class="font-serif italic text-2xl sm:text-3xl font-bold text-starGold leading-snug">
+                Unlimited Video Call &amp; Shayari Pass
+              </h3>
+
+              <p id="videoGiftDescription" class="text-xs sm:text-sm text-indigo-100/90 leading-relaxed mt-3">
+                Subha ki pehli neend bhari video call se lekar raat ke sone se pehle ki long late-night video call tak—jab bhi meri Dhana ka dil kare, bina kisi time limit ke Bacha sirf tumhara hai, saath mein live romantic shayari aur dher saara pyaar! ❤️
+              </p>
+
+              <div class="mt-4 pt-4 border-t border-dashed border-starGold/35 flex items-center justify-between text-[11px] text-roseGold/90">
+                <span>Issued to: <strong class="text-starGold">Meri Cutiy Wifey (F)</strong></span>
+                <span>By: <strong class="text-starGold">Bacha (A)</strong></span>
+              </div>
+
+              <!-- Claim Gift Button -->
+              <button
+                id="claimVideoGiftBtn"
+                type="button"
+                class="mt-5 w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-nebulaPink via-rose-500 to-starGold text-void font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 transition active:scale-95 cursor-pointer"
+              >
+                💖 Claim My Video Call Pass
+              </button>
+            </div>
+
+            <!-- Send Claimed Gift to Bacha Action -->
+            <div class="pt-1 flex flex-col items-center gap-2.5">
+              <button
+                id="sendGiftToBachaBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-starGold/45 text-xs sm:text-sm font-semibold text-starGold shadow-md transition active:scale-95 cursor-pointer"
+              >
+                <span>Send My Claimed Gift to Bacha 💌</span>
+              </button>
+              <p id="giftShareFeedback" class="text-xs text-roseGold italic hidden"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECRET SURPRISE GIFT VAULT (Unlimited Kisses, Hugs & Dher Saara Pyaar) -->
+      <!-- =================================================================== -->
+      <section
+        id="secretSurpriseVaultSection"
+        aria-label="Secret Surprise Gift for Dhana"
+        class="w-full max-w-2xl mx-auto my-6 px-1"
+      >
+        <div class="moonlit-letter-card rounded-3xl p-6 sm:p-9 text-center relative overflow-hidden">
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-roseGold font-semibold">
+            🔐 Top Secret • Only For Mo Cutiy Wifey
+          </span>
+          <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1">
+            Secret Surprise Gift Vault 💖
+          </h2>
+
+          <!-- Locked Secret Vault State -->
+          <div id="secretVaultLockedView" class="py-6 flex flex-col items-center justify-center space-y-4">
+            <button
+              id="unlockSecretVaultBtn"
+              type="button"
+              aria-label="Unlock Secret Surprise Gift"
+              class="w-24 h-24 rounded-full bg-gradient-to-br from-nebulaPink/40 via-indigoDeep to-starGold/25 border-2 border-starGold/65 shadow-[0_0_35px_rgba(217,107,152,0.45)] flex items-center justify-center text-4xl hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+            >
+              🔒
+            </button>
+
+            <p class="text-xs sm:text-sm text-indigo-100/85 max-w-md mx-auto leading-relaxed">
+              dhana apke liye yahan ek secret suprise gift
+            </p>
+
+            <button
+              id="unlockSecretVaultCtaBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-nebulaPink via-rose-500 to-starGold text-void font-bold text-xs sm:text-sm shadow-xl hover:opacity-95 transition active:scale-95 cursor-pointer"
+            >
+              <span>🗝️</span>
+              <span>Unlock My Secret Surprise Gift</span>
+            </button>
+          </div>
+
+          <!-- Unlocked Secret Surprise Treasures View -->
+          <div id="secretVaultOpenedView" class="hidden pt-5 space-y-5 animate-celestial-in">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-nebulaPink/25 border border-roseGold/45 text-roseGold text-[11px] font-semibold uppercase tracking-[0.2em]">
+              <span>🔓</span>
+              <span>Unlocked Forever • A ❤️ F</span>
+            </div>
+
+            <!-- 4 Romantic Treasure Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-left">
+              <!-- 1. Unlimited Kisses -->
+              <div class="rounded-2xl bg-white/[0.06] border border-starGold/35 p-4 hover:border-starGold/70 transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">💋</span>
+                  <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-starGold/15 text-starGold font-semibold">∞ Unlimited</span>
+                </div>
+                <h3 class="font-serif italic text-xl font-bold text-starGold">Unlimited Sweet Kisses</h3>
+                <p class="text-xs text-indigo-100/85 mt-1 leading-relaxed">
+                  Subha ki pyaari forehead kiss se lekar har video call par flying kisses aur milne par dher saari kisses—zero limit, hamesha ke liye!
+                </p>
+              </div>
+
+              <!-- 2. Unlimited Hugs -->
+              <div class="rounded-2xl bg-white/[0.06] border border-starGold/35 p-4 hover:border-starGold/70 transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">🤗</span>
+                  <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-starGold/15 text-starGold font-semibold">∞ Unlimited</span>
+                </div>
+                <h3 class="font-serif italic text-xl font-bold text-starGold">Unlimited Tight Hugs</h3>
+                <p class="text-xs text-indigo-100/85 mt-1 leading-relaxed">
+                  Jab bhi tum thak jao ya Bacha ki yaad aaye, ek aisi lambi aur warm jhappi jo saari dooriyan aur udaasi pal bhar mein mita de.
+                </p>
+              </div>
+
+              <!-- 3. Dher Saara Pyaar & Pampering -->
+              <div class="rounded-2xl bg-white/[0.06] border border-starGold/35 p-4 hover:border-starGold/70 transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">❤️</span>
+                  <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-roseGold/20 text-roseGold font-semibold">24/7 Care</span>
+                </div>
+                <h3 class="font-serif italic text-xl font-bold text-starGold">Dher Saara Pyaar &amp; Care</h3>
+                <p class="text-xs text-indigo-100/85 mt-1 leading-relaxed">
+                  Bina wajah nakhre uthana, pyaar se manana, har chhoti khushi mein saath dena, aur har din tumhe queen jaisa feel karana.
+                </p>
+              </div>
+
+              <!-- 4. Lifetime Wifey Promise -->
+              <div class="rounded-2xl bg-white/[0.06] border border-starGold/35 p-4 hover:border-starGold/70 transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">💍</span>
+                  <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-roseGold/20 text-roseGold font-semibold">Hamesha</span>
+                </div>
+                <h3 class="font-serif italic text-xl font-bold text-starGold">Lifetime Saath &amp; Loyalty</h3>
+                <p class="text-xs text-indigo-100/85 mt-1 leading-relaxed">
+                  Aaj 7 mahine hue hain, aur Bacha ka yeh dil har janam sirf tumhara hi rahega—I love you hamesha ke liye, mo cutiy wifey!
+                </p>
+              </div>
+            </div>
+
+            <!-- Interactive Claim & Send Secret Gift Button -->
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button
+                id="claimSecretTreasureBtn"
+                type="button"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-gradient-to-r from-nebulaPink to-starGold text-void font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 transition active:scale-95 cursor-pointer"
+              >
+                💋🤗 Claim All Kisses, Hugs &amp; Pyaar
+              </button>
+
+              <button
+                id="sendSecretGiftWhatsappBtn"
+                type="button"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-starGold/45 text-xs sm:text-sm font-semibold text-starGold transition active:scale-95 cursor-pointer"
+              >
+                Tell Bacha I Claimed It 💌
+              </button>
+            </div>
+            <p id="secretVaultFeedback" class="text-xs text-roseGold italic hidden"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- DHANA'S FEELINGS & LOVE NOTE FOR BACHA (Interactive Memory Wall)    -->
+      <!-- =================================================================== -->
+      <section
+        id="dhanaFeelingsSection"
+        aria-label="Dhana's Feelings for Bacha"
+        class="w-full max-w-2xl mx-auto my-6 px-1"
+      >
+        <div class="celestial-glass-gold rounded-3xl p-6 sm:p-9 text-center relative overflow-hidden">
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-roseGold font-semibold">
+            ✍️ Sirf Dhana Ke Dil Ki Baat • For Bacha
+          </span>
+          <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-starGold mt-1">
+            Mere Baare Mein Tumhari Feelings Kya Hain? 💖
+          </h2>
+          <p class="text-xs sm:text-sm text-indigo-100/85 mt-2 max-w-lg mx-auto leading-relaxed">
+            Meri pyari <span class="text-starGold font-semibold">Dhana</span>, ab tumhari baari hai! In 7 mahinon mein tumhe apne <span class="text-roseGold font-semibold">Bacha</span> ke baare mein kaisa lagta hai, hamari kaunsi baat tumhare dil ke sabse kareeb hai—apne dil ki saari feelings yahan likho ✨
+          </p>
+
+          <!-- Quick Romantic Prompt Chips (Tap to add to her message) -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+            <button
+              type="button"
+              data-prompt="Bacha, tum meri zindagi ki sabse khoobsurat khushi ho kyunki..."
+              class="feeling-chip px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.15] border border-starGold/30 text-[11px] text-roseGold transition active:scale-95 cursor-pointer"
+            >
+              💫 Tum mere liye kya ho...
+            </button>
+            <button
+              type="button"
+              data-prompt="Hamari subha se raat tak ki video calls mujhe itni pasand hain kyunki..."
+              class="feeling-chip px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.15] border border-starGold/30 text-[11px] text-roseGold transition active:scale-95 cursor-pointer"
+            >
+              📹 Hamari Video Calls...
+            </button>
+            <button
+              type="button"
+              data-prompt="Happy 7 Months Anniversary mere Bacha! Main tumse hamesha pyaar karungi ❤️"
+              class="feeling-chip px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.15] border border-starGold/30 text-[11px] text-roseGold transition active:scale-95 cursor-pointer"
+            >
+              ❤️ 7 Months Wish for Bacha
+            </button>
+          </div>
+
+          <!-- Dhana's Writing Pad -->
+          <div class="mt-4 text-left space-y-3">
+            <label for="dhanaFeelingsInput" class="block text-xs font-semibold text-starGold">
+              💌 Dhana's Note for Bacha (A ❤️ F):
+            </label>
+            <textarea
+              id="dhanaFeelingsInput"
+              rows="4"
+              placeholder="Yahan likho Dhana... tumhe Bacha ke baare mein kya sabse zyada achha lagta hai? 💖"
+              class="w-full rounded-2xl bg-black/45 border border-starGold/35 p-4 text-xs sm:text-sm text-white placeholder-indigo-200/45 focus:outline-none focus:border-starGold leading-relaxed"
+            ></textarea>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+              <button
+                id="saveDhanaFeelingsBtn"
+                type="button"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-gradient-to-r from-starGold via-amber-200 to-roseGold text-void font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 transition active:scale-95 cursor-pointer"
+              >
+                ✨ Save My Feelings Here
+              </button>
+
+              <button
+                id="sendDhanaFeelingsBtn"
+                type="button"
+                class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-gradient-to-r from-nebulaPink to-rose-600 text-white font-bold text-xs sm:text-sm shadow-lg hover:opacity-95 transition active:scale-95 cursor-pointer"
+              >
+                Send My Feelings to Bacha 💌
+              </button>
+            </div>
+          </div>
+
+          <!-- Saved Keepsake Display Card (Appears once Dhana saves her note) -->
+          <div
+            id="dhanaSavedKeepsakeBox"
+            class="hidden mt-5 rounded-2xl bg-white/[0.06] border border-starGold/45 p-5 text-left space-y-2 animate-celestial-in"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-roseGold font-semibold">
+                💖 Preserved in Our Universe • A ❤️ F
+              </span>
+              <span class="text-xs text-starGold">30 November</span>
+            </div>
+            <p id="dhanaSavedFeelingsText" class="font-serif italic text-base sm:text-lg text-starGold leading-relaxed whitespace-pre-line"></p>
+            <p class="font-cursive text-2xl text-roseGold text-right pt-1">
+              — Tumhari Dhana ❤️
+            </p>
+          </div>
+
+          <p id="dhanaFeelingsFeedback" class="text-xs text-roseGold italic mt-3 hidden"></p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- 7-MONTH ANNIVERSARY CAKE CUTTING & FULL WISH MESSAGE                -->
+      <!-- (Placed directly above "Ek Khat Infinity Pyaar Ke Naam")            -->
+      <!-- =================================================================== -->
+      <section
+        id="anniversaryCakeSection"
+        aria-label="7 Months Anniversary Cake Cutting Celebration"
+        class="w-full max-w-2xl mx-auto my-8 px-1"
+      >
+        <div class="celestial-glass-gold rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+          <!-- Ambient Celebration Glow -->
+          <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-starGold/15 blur-3xl pointer-events-none"></div>
+
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-roseGold font-semibold">
+            🎂 30 November Celebration • 7 Months Together
+          </span>
+          <h2 class="font-serif italic text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-starGold via-roseGold to-starGold mt-1.5 leading-tight">
+            Happy 7 Months Anniversary, Dhana! 🎉❤️
+          </h2>
+          <p class="text-xs sm:text-sm text-indigo-100/85 mt-2 max-w-md mx-auto leading-relaxed">
+            Chalo meri jaan, ek wish maango aur apna <span class="text-starGold font-semibold">7-Month Anniversary Cake</span> cut karo ✨
+          </p>
+
+          <!-- Interactive 2-Tier Celestial Anniversary Cake SVG -->
+          <div class="my-6 flex flex-col items-center justify-center">
+            <div
+              id="cakeStageBox"
+              class="relative w-full max-w-xs sm:max-w-sm mx-auto cursor-pointer select-none"
+              title="Tap to Blow Candles & Cut Cake"
+            >
+              <svg viewBox="0 0 360 285" class="w-full h-auto drop-shadow-[0_16px_35px_rgba(0,0,0,0.75)]">
+                <defs>
+                  <linearGradient id="cakePlateGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#8C6A2E" />
+                    <stop offset="50%" stop-color="#FFE49E" />
+                    <stop offset="100%" stop-color="#8C6A2E" />
+                  </linearGradient>
+                  <linearGradient id="bottomTierGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#5E1D45" />
+                    <stop offset="100%" stop-color="#2D0E27" />
+                  </linearGradient>
+                  <linearGradient id="topTierGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#D96B98" />
+                    <stop offset="100%" stop-color="#7D2955" />
+                  </linearGradient>
+                  <linearGradient id="creamFrostingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFF5F7" />
+                    <stop offset="100%" stop-color="#F4B8B8" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Golden Serving Platter -->
+                <ellipse cx="180" cy="252" rx="148" ry="18" fill="url(#cakePlateGrad)" />
+                <ellipse cx="180" cy="249" rx="136" ry="13" fill="#1A1230" opacity="0.65" />
+
+                <!-- Bottom Cake Tier -->
+                <rect x="75" y="168" width="210" height="78" rx="16" fill="url(#bottomTierGrad)" stroke="#FFE49E" stroke-width="1.5" />
+                <!-- Frosting Drips on Bottom Tier -->
+                <path
+                  d="M75 176 Q92 196 110 178 Q128 202 145 178 Q163 198 180 178 Q198 202 215 178 Q233 196 250 178 Q268 195 285 176 L285 168 L75 168 Z"
+                  fill="url(#creamFrostingGrad)"
+                />
+                <!-- Gold Dots on Bottom Tier -->
+                <circle cx="110" cy="218" r="3.5" fill="#FFE49E" />
+                <circle cx="145" cy="224" r="3.5" fill="#FFE49E" />
+                <circle cx="180" cy="218" r="4" fill="#FFE49E" />
+                <circle cx="215" cy="224" r="3.5" fill="#FFE49E" />
+                <circle cx="250" cy="218" r="3.5" fill="#FFE49E" />
+
+                <!-- Top Cake Tier -->
+                <rect x="108" y="102" width="144" height="66" rx="14" fill="url(#topTierGrad)" stroke="#FFE49E" stroke-width="1.5" />
+                <!-- Frosting Drips on Top Tier -->
+                <path
+                  d="M108 110 Q123 128 138 112 Q153 132 168 112 Q180 130 192 112 Q207 132 222 112 Q237 128 252 110 L252 102 L108 102 Z"
+                  fill="url(#creamFrostingGrad)"
+                />
+
+                <!-- Cake Monogram Badge "7 Months • A ❤️ F" -->
+                <rect x="128" y="131" width="104" height="26" rx="13" fill="#0B1026" stroke="#FFE49E" stroke-width="1.2" />
+                <text x="180" y="148" text-anchor="middle" fill="#FFE49E" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="12.5">
+                  7 Months • A ❤️ F
+                </text>
+
+                <!-- Cut Cake Slice (Slides out when cut!) -->
+                <g id="cakeSliceGroup" class="cake-slice-group">
+                  <polygon points="222,168 278,168 278,242 222,242" fill="#3E1233" stroke="#FFE49E" stroke-width="1.2" />
+                  <polygon points="222,192 278,192 278,200 222,200" fill="#F4B8B8" />
+                  <polygon points="222,218 278,218 278,225 222,225" fill="#FFE49E" />
+                </g>
+
+                <!-- Golden Number "7" Topper & 3 Candles -->
+                <!-- Left Candle -->
+                <rect x="142" y="68" width="8" height="34" rx="4" fill="#FFE49E" />
+                <path id="flame1" class="candle-flame" d="M146 46 C152 55 152 63 146 66 C140 63 140 55 146 46 Z" fill="#FF9E2C" />
+                <circle id="flameGlow1" class="candle-flame" cx="146" cy="58" r="10" fill="#FFE49E" opacity="0.35" />
+
+                <!-- Center Big "7" Sparkler Candle -->
+                <text x="180" y="95" text-anchor="middle" fill="#FFE49E" font-family="Georgia, serif" font-weight="bold" font-size="34" stroke="#D96B98" stroke-width="1">
+                  7
+                </text>
+                <path id="flame2" class="candle-flame" d="M180 38 C187 49 187 58 180 62 C173 58 173 49 180 38 Z" fill="#FF7B00" />
+                <circle id="flameGlow2" class="candle-flame" cx="180" cy="52" r="13" fill="#FFE49E" opacity="0.45" />
+
+                <!-- Right Candle -->
+                <rect x="210" y="68" width="8" height="34" rx="4" fill="#F4B8B8" />
+                <path id="flame3" class="candle-flame" d="M214 46 C220 55 220 63 214 66 C208 63 208 55 214 46 Z" fill="#FF9E2C" />
+                <circle id="flameGlow3" class="candle-flame" cx="214" cy="58" r="10" fill="#FFE49E" opacity="0.35" />
+              </svg>
+            </div>
+
+            <!-- Interactive Cake Action Button -->
+            <button
+              id="cutAnniversaryCakeBtn"
+              type="button"
+              class="mt-3 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-starGold via-amber-200 to-roseGold text-void font-bold text-xs sm:text-base shadow-[0_0_30px_rgba(255,228,158,0.45)] hover:opacity-95 transition active:scale-95 cursor-pointer"
+            >
+              <span>🎂</span>
+              <span id="cutCakeBtnLabel">Blow Candles &amp; Cut Our 7-Month Cake ✨</span>
+            </button>
+
+            <!-- Celebration Banner revealed upon cake cut -->
+            <div
+              id="cakeCutCelebrationBanner"
+              class="hidden mt-5 px-5 py-3 rounded-2xl bg-nebulaPink/25 border border-starGold/55 text-starGold font-serif italic text-lg sm:text-2xl font-semibold animate-celestial-in"
+            >
+              🥳 Yayyy! Happy 7 Months Anniversary Meri Jaan Dhana! 🍰🥂❤️
+            </div>
+          </div>
+
+          <!-- PURA HEARTFELT 7-MONTH ANNIVERSARY WISH MESSAGE -->
+          <div class="mt-6 rounded-3xl bg-white/[0.05] border border-starGold/40 p-5 sm:p-7 text-left space-y-4 shadow-inner">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+              <span class="text-[11px] uppercase tracking-[0.22em] text-roseGold font-semibold">
+                💌 Complete 7-Month Anniversary Wish
+              </span>
+              <span class="text-xs text-starGold font-semibold">30 April — 30 November</span>
+            </div>
+
+            <p class="font-serif italic text-xl sm:text-2xl text-starGold">
+              Happy 7 Months Anniversary, Meri Pyaari Dhana! ❤️🌹
+            </p>
+
+            <p class="text-sm sm:text-base text-indigo-100/95 leading-relaxed font-light">
+              Aaj hamare pyaar ke <span class="text-starGold font-semibold">7 khoobsurat mahine</span> poore ho gaye hain, aur sach kahoon toh tumhare saath bitaaya hua har ek din meri zindagi ka sabse haseen tohfa hai. 30 April se shuru hua hamara yeh safar aaj itna pyaara aur gehra ho chuka hai ki ab tumhare bina ek pal bhi adhoora lagta hai.
+            </p>
+
+            <p class="text-sm sm:text-base text-indigo-100/95 leading-relaxed font-light">
+              Subha ki pehli sleepy video call se lekar raat ke sone se pehle ki pyari baaton tak, tumhari har muskurahat, tumhara mujhe pyaar se <span class="text-roseGold font-semibold">"Bacha"</span> kehna, aur har chhoti baat par meri fikr karna—Dhana, tumne mujhe duniya ka sabse khushnaseeb insaan bana diya hai 🥰💖.
+            </p>
+
+            <p class="text-sm sm:text-base text-indigo-100/95 leading-relaxed font-light">
+              Meri bas yahi dua hai ki hamari yeh muskurahat, hamara yeh vishwas aur hamara yeh pyaar har mahine aur har janam aise hi badhta rahe. Chahe kitni bhi dooriyan hon, mera dil aur meri har dhadkan sirf tumhari hai.
+            </p>
+
+            <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p class="font-serif italic text-lg sm:text-xl font-bold text-starGold text-center sm:text-left">
+                Once again, Happy 7 Months Anniversary! I love you hamesha ke liye, mo cutiy wifey ❤️💋🤗💖🥰💞✨♾️
+              </p>
+              <span class="font-cursive text-3xl text-roseGold shrink-0">
+                — Tumhara Bacha (A ❤️ F)
+              </span>
+            </div>
+          </div>
+
+          <!-- Send Complete Anniversary Wish & Cake Celebration on WhatsApp -->
+          <div class="mt-6 flex flex-col items-center gap-2">
+            <button
+              id="shareFullAnniversaryWishBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-nebulaPink via-rose-500 to-starGold text-void font-bold text-xs sm:text-sm shadow-xl hover:opacity-95 transition active:scale-95 cursor-pointer"
+            >
+              <span>🎂</span>
+              <span>Send This 7-Month Wish &amp; Cake to Dhana 💌</span>
+            </button>
+            <p id="anniversaryWishCopyFeedback" class="text-xs text-roseGold italic hidden"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- GRAND FINALE INFINITY LOVE LETTER (Dil Ko Chhoo Jaane Wala Khat)     -->
+      <!-- =================================================================== -->
+      <section
+        id="infinityLoveLetterSection"
+        aria-label="Infinity Love Letter for Mo Cutiy Wifey"
+        class="w-full max-w-2xl mx-auto my-8 px-1"
+      >
+        <div class="celestial-glass-gold rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+          <!-- Soft Ambient Corner Glows -->
+          <div class="absolute -top-16 -right-16 w-44 h-44 rounded-full bg-nebulaPink/20 blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-starGold/15 blur-3xl pointer-events-none"></div>
+
+          <!-- Glowing Infinity Emblem Header -->
+          <div class="flex flex-col items-center text-center mb-6">
+            <div class="infinity-glow w-20 h-12 rounded-full bg-gradient-to-r from-nebulaPink/30 via-starGold/25 to-nebulaPink/30 border border-starGold/60 flex items-center justify-center mb-3 shadow-lg">
+              <span class="text-3xl sm:text-4xl font-bold text-starGold leading-none">∞</span>
+            </div>
+
+            <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-roseGold font-semibold">
+              ♾️ Forever &amp; Beyond • A ❤️ F ♾️
+            </span>
+
+            <h2 class="font-serif italic text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-starGold via-roseGold to-starGold mt-1.5 leading-tight">
+              Ek Khat Infinity Pyaar Ke Naam 💌✨
+            </h2>
+
+            <div class="mt-2.5 flex items-center justify-center gap-1.5 text-sm sm:text-base">
+              <span>❤️</span><span>💖</span><span>🥰</span><span>💞</span><span>💋</span><span>🤗</span><span>🌹</span>
+            </div>
+            <div class="w-32 h-px bg-gradient-to-r from-transparent via-starGold/80 to-transparent mt-3"></div>
+          </div>
+
+          <!-- Soul-Touching Romantic Letter Body -->
+          <div class="space-y-4 text-left text-sm sm:text-base text-indigo-100/95 leading-relaxed font-light">
+            <p class="font-serif italic text-xl sm:text-2xl text-roseGold">
+              Meri Jaan, Meri Rooh, Meri Dhana ❤️🌹
+            </p>
+
+            <p>
+              Aaj jab hum hamare saath ke <span class="text-starGold font-semibold">7 khoobsurat mahine</span> poore kar rahe hain, toh dil karta hai ki waqt yahin tham jaye aur main bas tumhe dekhta rahoon. Pata hai Dhana, tum meri zindagi mein kisi dua ke qubool hone jaisi ho—jiske aane ke baad mujhe kisi aur cheez ki khwahish hi nahi rahi 💖✨.
+            </p>
+
+            <p>
+              Chahe hamare beech meelon ki doori ho, par jab tum screen par muskurati ho, jab tum pyaar se mujhe <span class="text-roseGold font-semibold">"Bacha"</span> keh kar bulati ho, ya jab hum raat ke sannate mein ek-doosre ki saanson ko mehsoos karte hue baatein karte hain—tab lagta hai ki poori kainaat (universe) simat kar meri baahon mein aa gayi hai 🤗💞.
+            </p>
+
+            <p>
+              Main tumse sirf aaj ya kal ke liye pyaar nahi karta, Dhana... balki is <span class="text-starGold font-semibold">Infinity (∞)</span> ke nishaan ki tarah, jiska na koi shuru hai aur na koi aakhir, main har janam, har saans aur har dhadkan mein sirf tumhara hi rehna chahta hoon. Tumhari har khushi meri zimmedari hai, aur tumhara har aansu main apni muskurahat se ponchhna chahta hoon 🥺❤️‍🩹.
+            </p>
+
+            <!-- Highlighted Shayari Box -->
+            <div class="my-5 rounded-2xl bg-white/[0.06] border border-starGold/40 p-4 sm:p-5 text-center shadow-inner">
+              <p class="font-serif italic text-base sm:text-xl text-starGold leading-relaxed">
+                "Sitaron ki chamak bhi kam pad jaye tere noor ke aage,<br />
+                Saat mahine toh bas ek shuruat hai meri jaan,<br />
+                Main toh har janam maang loon sirf tere saath ke aage ♾️❤️"
+              </p>
+            </div>
+
+            <p>
+              Hamesha aise hi mere saath rehna, mujhpe apna poora haq jatana, aur kabhi khud ko akela mat samajhna—kyunki tumhara Bacha har pal, har kadam par tumhare saath khada hai 🥰💐.
+            </p>
+          </div>
+
+          <!-- Grand Romantic Finale Closing & Signature with Abundant Love Emojis -->
+          <div class="mt-7 pt-6 border-t border-starGold/35 text-center space-y-3">
+            <div class="inline-block px-5 py-3 rounded-2xl bg-gradient-to-r from-nebulaPink/25 via-starGold/20 to-nebulaPink/25 border border-starGold/50 shadow-lg">
+              <p class="font-serif italic text-xl sm:text-3xl font-bold text-starGold tracking-wide">
+                I love you mo cuity wifey ❤️💋🤗💖🥰💞✨♾️
+              </p>
+            </div>
+
+            <div class="pt-2">
+              <p class="text-xs uppercase tracking-[0.25em] text-roseGold/85">
+                Forever &amp; Infinity Yours
+              </p>
+              <p class="font-cursive text-4xl sm:text-5xl text-starGold mt-1">
+                Tumhara Bacha — A <span class="text-rose-400 text-3xl">❤️</span> F ♾️
+              </p>
+            </div>
+
+            <!-- Interactive Shower Infinite Love Button -->
+            <div class="pt-2">
+              <button
+                id="infinityLoveBurstBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-nebulaPink via-rose-500 to-starGold text-void font-bold text-xs sm:text-sm shadow-xl hover:opacity-95 transition active:scale-95 cursor-pointer"
+              >
+                <span>♾️</span>
+                <span>Send Infinite Love &amp; Kisses to Dhana ❤️💋🤗</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER: Heartfelt Signature & Discreet Customize Trigger -->
+    <footer class="pt-2 pb-1 flex flex-col sm:flex-row items-center justify-between gap-2 text-center text-[11px] sm:text-xs text-indigo-200/65">
+      <p class="font-serif italic text-sm text-roseGold/90">
+        "Har sitare mein tumhara chehra, har dua mein sirf tumhara naam — A ❤️ F"
+      </p>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="lockWebsiteAgainBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-indigo-100/80 hover:text-roseGold transition cursor-pointer"
+        >
+          <span>🔒</span>
+          <span>Lock</span>
+        </button>
+
+        <button
+          id="openCustomizeModalBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 text-indigo-100/80 hover:text-starGold transition cursor-pointer"
+        >
+          <span>✏️</span>
+          <span>Customize &amp; Save</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CELESTIAL CHAPTER MODAL (Stars 1–6 & Star 7 Grand Finale)             -->
+  <!-- ===================================================================== -->
+  <div
+    id="starModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="starModalTitle"
+  >
+    <div
+      id="starModalPanel"
+      class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto celestial-glass rounded-3xl p-6 sm:p-8 text-indigo-50 animate-celestial-in"
+    >
+      <!-- Close Modal Button -->
+      <button
+        id="closeStarModalBtn"
+        type="button"
+        aria-label="Close star story"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-starGold flex items-center justify-center text-base font-semibold transition active:scale-90 cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <!-- Star Chapter Header -->
+      <div class="text-center">
+        <div
+          id="starModalRomanBadge"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-starGold/15 border border-starGold/35 text-starGold text-[11px] font-semibold uppercase tracking-[0.2em] mb-2.5"
+        >
+          ✦ Star I • Month 1
+        </div>
+
+        <h2
+          id="starModalTitle"
+          class="font-serif italic text-2xl sm:text-4xl font-semibold text-white leading-snug"
+        >
+          Pehli Baat
+        </h2>
+
+        <div class="w-20 h-px bg-gradient-to-r from-transparent via-starGold/60 to-transparent mx-auto my-3"></div>
+      </div>
+
+      <!-- Heartfelt Story Text -->
+      <div class="space-y-4 mt-3">
+        <p
+          id="starModalBody"
+          class="text-sm sm:text-base text-indigo-100/90 leading-relaxed whitespace-pre-line font-light"
+        >
+          Story content...
+        </p>
+
+        <!-- Shayari Highlight Box -->
+        <div class="rounded-2xl bg-white/[0.05] border-l-2 border-starGold p-4">
+          <p
+            id="starModalShayari"
+            class="font-serif italic text-base sm:text-lg text-starGold leading-relaxed whitespace-pre-line"
+          >
+            Shayari...
+          </p>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- GRAND FINALE REVEAL (Shown with A ❤️ F Crest)                   -->
+        <!-- =============================================================== -->
+        <div id="grandFinaleBlock" class="pt-2 space-y-4">
+          <!-- Glowing A ❤️ F Anniversary Crest -->
+          <div class="rounded-3xl bg-gradient-to-br from-nebulaPink/20 via-indigoDeep/80 to-starGold/15 border border-starGold/45 p-5 text-center shadow-inner">
+            <p class="text-[10px] uppercase tracking-[0.28em] text-roseGold font-semibold">
+              30 November • 7 Months Anniversary
+            </p>
+            <div class="font-cursive text-5xl sm:text-6xl text-starGold my-1 drop-shadow">
+              A <span class="text-rose-400">❤️</span> F
+            </div>
+            <p class="font-serif italic text-lg sm:text-xl text-white font-medium">
+              "Happy 7 Months Anniversary, Dhana ❤️"
+            </p>
+            <p class="text-xs sm:text-sm text-roseGold mt-1 font-medium">
+              I love you hamesha ke liye, mo cutiy wifey.
+            </p>
+          </div>
+
+          <!-- Interactive "Make a Wish on a Shooting Star" Input -->
+          <div id="star7WishBox" class="hidden rounded-2xl bg-white/[0.04] border border-starGold/25 p-4 space-y-2.5">
+            <label for="wishInput" class="block text-xs font-semibold text-starGold">
+              🌠 Make a Wish on a Shooting Star (Hamare Aane Wale Kal Ke Liye):
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="wishInput"
+                type="text"
+                maxlength="80"
+                placeholder="Write a wish for A & F..."
+                class="flex-1 rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-xs text-white placeholder-indigo-200/40 focus:outline-none focus:border-starGold"
+              />
+              <button
+                id="launchWishBtn"
+                type="button"
+                class="px-3.5 py-2 rounded-xl bg-starGold text-void font-semibold text-xs hover:bg-amber-200 transition active:scale-95 shrink-0 cursor-pointer"
+              >
+                Send Wish ✨
+              </button>
+            </div>
+            <p id="wishSentFeedback" class="text-[11px] text-roseGold italic hidden"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Bottom Navigation -->
+      <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+        <button
+          id="prevStarBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-indigo-100 disabled:opacity-30 transition cursor-pointer"
+        >
+          ← Prev Star
+        </button>
+
+        <span class="font-cursive text-2xl text-roseGold">
+          — Tumhara Bacha
+        </span>
+
+        <button
+          id="nextStarBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-starGold/90 hover:bg-starGold text-void text-xs font-semibold disabled:opacity-30 transition cursor-pointer"
+        >
+          Next Star →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOMIZE & SAVE MODAL (Edit Texts, Attach Audio, Download HTML)      -->
+  <!-- ===================================================================== -->
+  <div
+    id="customizeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="customizeModalHeading"
+  >
+    <div class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto celestial-glass rounded-3xl p-6 sm:p-7 text-indigo-50 animate-celestial-in">
+      <button
+        id="closeCustomizeModalBtn"
+        type="button"
+        aria-label="Close customize drawer"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-starGold flex items-center justify-center font-bold transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <h2 id="customizeModalHeading" class="font-serif italic text-2xl sm:text-3xl font-semibold text-starGold">
+        Personalize Your Universe ✨
+      </h2>
+      <p class="text-xs text-indigo-200/75 mt-1">
+        Apna pasandida Hindi song attach karein ya kisi bhi sitare ki shayari badal kar standalone HTML file download karein.
+      </p>
+
+      <!-- Step 1: Background Song & Couple Photo -->
+      <div class="mt-4 rounded-2xl bg-white/[0.05] border border-starGold/25 p-4 space-y-4">
+        <div class="space-y-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-roseGold">
+            🎶 1A. Background Hindi Song (Top Music Button)
+          </h4>
+          <p class="text-[11px] text-indigo-200/75">
+            Apna favourite Hindi romantic song yahan se upload karein—woh top button aur downloaded HTML dono mein save ho jayega!
+          </p>
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-nebulaPink/40 to-starGold/25 hover:from-nebulaPink/60 hover:to-starGold/40 border border-starGold/40 text-starGold text-xs font-semibold transition cursor-pointer">
+            <span>🎵 Upload Romantic Song (.mp3 / .m4a / .mp4)</span>
+            <input id="uploadBgSongInput" type="file" accept="audio/*,video/mp4" class="hidden" />
+          </label>
+          <p id="bgSongAttachStatus" class="text-[11px] text-starGold hidden"></p>
+        </div>
+
+        <div class="pt-3 border-t border-white/10 space-y-2">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-roseGold">
+            📸 1B. Couple Photo (love_image.jpeg)
+          </h4>
+          <p class="text-[11px] text-indigo-200/75">
+            Default photo <code>love_image.jpeg</code> set hai. Chahein toh yahan se direct photo select karke standalone HTML mein embed kar sakte hain:
+          </p>
+          <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-starGold/40 text-starGold text-xs font-semibold transition cursor-pointer">
+            <span>🖼️ Choose Photo (.jpeg / .jpg / .png)</span>
+            <input id="uploadLovePhotoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <p id="lovePhotoAttachStatus" class="text-[11px] text-starGold hidden"></p>
+        </div>
+      </div>
+
+      <!-- Step 2: Edit Star Chapters -->
+      <div class="mt-4 space-y-3">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-roseGold">
+          ✍️ 2. Edit Any Star's Message or Shayari
+        </h3>
+
+        <div>
+          <label for="starSelector" class="block text-xs text-indigo-200 mb-1">Choose Star:</label>
+          <select
+            id="starSelector"
+            class="w-full rounded-xl bg-midnight border border-starGold/30 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-starGold"
+          >
+            <option value="0">Star I • Pehli Baat</option>
+            <option value="1">Star II • Muskurahat</option>
+            <option value="2">Star III • Dooriyan Aur Kareebiyan</option>
+            <option value="3">Star IV • Meri Duniya</option>
+            <option value="4">Star V • Har Pal Tum</option>
+            <option value="5">Star VI • Chhote Lamhe</option>
+            <option value="6">Star VII • 7 Months &amp; Forever</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="editStarTitle" class="block text-xs text-indigo-200 mb-1">Star Heading:</label>
+          <input
+            id="editStarTitle"
+            type="text"
+            class="w-full rounded-xl bg-midnight border border-starGold/30 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-starGold"
+          />
+        </div>
+
+        <div>
+          <label for="editStarBody" class="block text-xs text-indigo-200 mb-1">Love Note:</label>
+          <textarea
+            id="editStarBody"
+            rows="3"
+            class="w-full rounded-xl bg-midnight border border-starGold/30 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-starGold"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="editStarShayari" class="block text-xs text-indigo-200 mb-1">Romantic Shayari:</label>
+          <textarea
+            id="editStarShayari"
+            rows="2"
+            class="w-full rounded-xl bg-midnight border border-starGold/30 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-starGold"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+          <button
+            id="saveEditsBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-starGold text-void font-semibold text-xs hover:bg-amber-200 transition cursor-pointer"
+          >
+            ✅ Save Changes
+          </button>
+
+          <button
+            id="downloadHtmlBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-nebulaPink/85 hover:bg-nebulaPink text-white font-semibold text-xs shadow-md transition cursor-pointer"
+          >
+            📥 Download Standalone HTML
+          </button>
+        </div>
+
+        <!-- Step 3: Edit Special "Subha Se Raat Tak" Love Letter -->
+        <div class="mt-5 pt-4 border-t border-white/15 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-roseGold">
+            💌 3. Edit "Subha Se Raat Tak" Love Letter
+          </h3>
+          <div>
+            <label for="editSpecialLetterHeading" class="block text-xs text-indigo-200 mb-1">Letter Title:</label>
+            <input
+              id="editSpecialLetterHeading"
+              type="text"
+              class="w-full rounded-xl bg-midnight border border-starGold/30 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-starGold"
+            />
+          </div>
+          <div>
+            <label for="editSpecialLetterText" class="block text-xs text-indigo-200 mb-1">
+              Letter Paragraphs (Har paragraph ke beech ek blank line rakhein):
+            </label>
+            <textarea
+              id="editSpecialLetterText"
+              rows="5"
+              class="w-full rounded-xl bg-midnight border border-starGold/30 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-starGold"
+            ></textarea>
+          </div>
+          <button
+            id="saveLetterEditBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-starGold/40 text-starGold font-semibold text-xs transition cursor-pointer"
+          >
+            💌 Save Special Letter
+          </button>
+        </div>
+
+        <!-- Step 4: Edit Exclusive Video Call Gift Pass -->
+        <div class="mt-5 pt-4 border-t border-white/15 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-roseGold">
+            🎁 4. Edit Video Call Gift Pass
+          </h3>
+          <div>
+            <label for="editVideoGiftTitle" class="block text-xs text-indigo-200 mb-1">Gift Pass Title:</label>
+            <input
+              id="editVideoGiftTitle"
+              type="text"
+              class="w-full rounded-xl bg-midnight border border-starGold/30 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-starGold"
+            />
+          </div>
+          <div>
+            <label for="editVideoGiftDesc" class="block text-xs text-indigo-200 mb-1">Gift Pass Details:</label>
+            <textarea
+              id="editVideoGiftDesc"
+              rows="3"
+              class="w-full rounded-xl bg-midnight border border-starGold/30 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-starGold"
+            ></textarea>
+          </div>
+          <button
+            id="saveGiftEditBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-starGold/40 text-starGold font-semibold text-xs transition cursor-pointer"
+          >
+            🎁 Save Video Call Gift Pass
+          </button>
+        </div>
+
+        <!-- Step 5: Attach 2 Vertical (9:16) Videos -->
+        <div class="mt-5 pt-4 border-t border-white/15 space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-roseGold">
+            🎬 5. Attach Your 2 Vertical Videos (9:16 Reels)
+          </h3>
+          <p class="text-[11px] text-indigo-200/75">
+            Apne 2 videos (<code>video1.mp4</code> aur <code>video2.mp4</code>) ko isi HTML folder mein rakhein ya yahan se direct select karein:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-starGold/30 text-starGold text-xs font-semibold transition cursor-pointer">
+              <span>🎥 Video 1 (3D AI Story)</span>
+              <input id="uploadVideo1Input" type="file" accept="video/*" class="hidden" />
+            </label>
+            <label class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-starGold/30 text-starGold text-xs font-semibold transition cursor-pointer">
+              <span>🎥 Video 2 (Tumhara Haq)</span>
+              <input id="uploadVideo2Input" type="file" accept="video/*" class="hidden" />
+            </label>
+          </div>
+          <p id="videoUploadStatus" class="text-[11px] text-starGold hidden"></p>
+        </div>
+
+        <p id="customizeStatusMsg" class="text-xs text-starGold font-medium hidden pt-1"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: COSMOS ENGINE, CONSTELLATION, WEB AUDIO & INTERACTIVITY   -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 🔐 WEBSITE SECRET PASSWORD SETTING (0831Dhana) 🔐
+    // =========================================================================
+    const WEBSITE_SECRET_PASSWORD = "0831Dhana";
+
+    // =========================================================================
+    // 🎶 YAHAN APNA BACKGROUND SONG FILE NAME LIKHEIN 🎶
+    // =========================================================================
+    let embeddedBgSongDataUrl = "love_song.mp4";
+    let embeddedBgSongName = "Love Song";
+
+    // =========================================================================
+    // 📸 YAHAN APNI PHOTO FILE KA NAME LIKHEIN 📸
+    // =========================================================================
+    let embeddedLovePhotoSrc = "love_image.jpeg";
+
+    // =========================================================================
+    // 🎬 YAHAN APNE 2 VERTICAL (9:16) VIDEOS KE FILE NAMES LIKHEIN 🎬
+    // Dono video files ko isi HTML file ke folder mein rakhein aur naam likhein:
+    // =========================================================================
+    let embeddedVideo1Src = "video1.mp4";
+    let embeddedVideo2Src = "video2.mp4";
+
+    /**
+     * 0. PASSWORD LOCK GATE CONTROLLER (Asks password on EVERY open/reload)
+     */
+    const passwordLockGate = document.getElementById("passwordLockGate");
+    const lockCardPanel = document.getElementById("lockCardPanel");
+    const unlockUniverseForm = document.getElementById("unlockUniverseForm");
+    const secretPasswordInput = document.getElementById("secretPasswordInput");
+    const togglePwdVisibilityBtn = document.getElementById("togglePwdVisibilityBtn");
+    const passwordErrorMsg = document.getElementById("passwordErrorMsg");
+    const mainWebsiteContent = document.getElementById("mainWebsiteContent");
+    const lockWebsiteAgainBtn = document.getElementById("lockWebsiteAgainBtn");
+
+    // Clear any older stored unlock flag so every fresh open requires the password
+    try {
+      localStorage.removeItem("dhana_universe_unlocked_v1");
+    } catch (err) {}
+
+    function revealMainUniverse(withCelebration = true) {
+      passwordLockGate.classList.add("opacity-0", "pointer-events-none");
+      setTimeout(() => {
+        passwordLockGate.classList.add("hidden");
+      }, 650);
+      mainWebsiteContent.classList.remove("hidden");
+      mainWebsiteContent.classList.add("flex");
+
+      if (withCelebration) {
+        launchShootingStar("Welcome Meri Jaan Dhana ❤️");
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.45, 65);
+      }
+    }
+
+    if (togglePwdVisibilityBtn) {
+      togglePwdVisibilityBtn.addEventListener("click", () => {
+        const isPwd = secretPasswordInput.type === "password";
+        secretPasswordInput.type = isPwd ? "text" : "password";
+        togglePwdVisibilityBtn.textContent = isPwd ? "🙈" : "👁️";
+      });
+    }
+
+    if (unlockUniverseForm) {
+      unlockUniverseForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = secretPasswordInput.value.trim();
+        if (entered.toLowerCase() === WEBSITE_SECRET_PASSWORD.toLowerCase()) {
+          passwordErrorMsg.classList.add("hidden");
+          revealMainUniverse(true);
+        } else {
+          passwordErrorMsg.classList.remove("hidden");
+          lockCardPanel.classList.remove("animate-shake");
+          void lockCardPanel.offsetWidth;
+          lockCardPanel.classList.add("animate-shake");
+          secretPasswordInput.focus();
+          secretPasswordInput.select();
+        }
+      });
+    }
+
+    if (lockWebsiteAgainBtn) {
+      lockWebsiteAgainBtn.addEventListener("click", () => {
+        secretPasswordInput.value = "";
+        passwordErrorMsg.classList.add("hidden");
+        mainWebsiteContent.classList.add("hidden");
+        mainWebsiteContent.classList.remove("flex");
+        passwordLockGate.classList.remove("hidden", "opacity-0", "pointer-events-none");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    /**
+     * 1. SEVEN STARS CONSTELLATION DATA (Heart + Infinity Cosmic Path)
+     */
+    const defaultStarsData = [
+      {
+        roman: "I",
+        shortLabel: "I • Pehli Baat",
+        title: "Pehli Baat",
+        x: 400,
+        y: 175,
+        body:
+          "Dhana, yaad hai hamari woh pehli baat? Ek chhoti si shuruat thi, par mujhe bilkul andaaza nahi tha ki tum meri poori kainaat (universe) ban jaogi. Us din se lekar aaj 30 November tak, meri har subah aur har raat tumhare naam se roshan hoti hai.",
+        shayari:
+          "\"Laakhon sitaron ki bheed mein ek tum hi nazar aayi,\nEk chhoti si baat se shuru hui kahani, meri zindagi ban gayi.\""
+      },
+      {
+        roman: "II",
+        shortLabel: "II • Muskurahat",
+        title: "Muskurahat",
+        x: 245,
+        y: 105,
+        body:
+          "Doosre mahine tak tumhari hasi meri sabse badi kamzori aur taaqat dono ban chuki thi. Chahe din kitna bhi thaka dene wala kyun na ho, tumhari ek pyari si awaaz aur muskurahat sunte hi mera saara stress pal bhar mein gayab ho jaata hai.",
+        shayari:
+          "\"Chand ki chandni bhi pheeki lagti hai tere noor ke aage,\nTeri ek muskurahat par toh main apni poori duniya haar doon.\""
+      },
+      {
+        roman: "III",
+        shortLabel: "III • Dooriyan Aur Kareebiyan",
+        title: "Dooriyan Aur Kareebiyan",
+        x: 135,
+        y: 235,
+        body:
+          "Hamare beech chahe jitne bhi meelon ki doori ho, par jab hum raat ke aasmaan ke neeche ek-doosre se baat karte hain, toh lagta hai tum bilkul mere paas baithi ho. Long-distance ne humein sikhaya ki saccha pyaar haath pakadne se nahi, dil se dil jodne se hota hai.",
+        shayari:
+          "\"Aasmaan ek hi hai jis par hum dono nazar tikate hain,\nDoor reh kar bhi hum har pal ek-doosre ke sabse kareeb aate hain.\""
+      },
+      {
+        roman: "IV",
+        shortLabel: "IV • Meri Duniya",
+        title: "Meri Duniya",
+        x: 265,
+        y: 385,
+        body:
+          "Chauthe mahine mein mujhe poora yakeen ho gaya ki meri duniya ab sirf tumhare ird-gird ghoomti hai. Tumhara mujhe pyaar se 'Bacha' kehna, har chhoti baat par fikr karna—Dhana, tumne mujhe woh pyaar diya hai jo sirf sapnon mein milta hai.",
+        shayari:
+          "\"Ab kisi aur manzil ki talash nahi rahi mujhe,\nJahan tum ho, bas wahi meri poori duniya hai.\""
+      },
+      {
+        roman: "V",
+        shortLabel: "V • Har Pal Tum",
+        title: "Har Pal Tum",
+        x: 535,
+        y: 385,
+        body:
+          "Paanchve mahine tak koi aisa lamha nahi bacha jab tum mere khayalon mein na ho. Gaana sunoon toh tumhare khayal, chaand dekhoon toh tumhara chehra—har jagah sirf tum hi tum nazar aati ho, mo cutiy wifey.",
+        shayari:
+          "\"Subah ki pehli kiran se lekar raat ke aakhri khwab tak,\nMeri har saans mein sirf tumhara hi ehsaas rehta hai.\""
+      },
+      {
+        roman: "VI",
+        shortLabel: "VI • Chhote Lamhe",
+        title: "Chhote Lamhe",
+        x: 665,
+        y: 235,
+        body:
+          "Hamari late-night baatein, hamare inside jokes, bina wajah hasna, aur ek-doosre ko manana—yeh chhote-chhote lamhe hi hamare rishte ke sabse chamakdaar sitare hain jo hamesha mere dil mein mehfooz rahenge.",
+        shayari:
+          "\"Bade waadon se zyada khoobsurat yeh chhote lamhe hain,\nJo tumhare saath beete, wahi meri zindagi ke sabse haseen pal hain.\""
+      },
+      {
+        roman: "VII",
+        shortLabel: "VII • 7 Months & Forever",
+        title: "7 Months & Forever",
+        isNorthStar: true,
+        x: 555,
+        y: 105,
+        body:
+          "Aaj 30 November ko hamare saath ko poore 7 mahine ho gaye hain! Dhana, tum meri zindagi ka sabse khoobsurat tohfa ho. Yeh 7 mahine toh sirf shuruat hain—main har janam mein tumhara hi Bacha banna chahta hoon. Happy 7 Months Anniversary, meri jaan! I love you hamesha ke liye, mo cutiy wifey.",
+        shayari:
+          "\"Saat mahine, saat janam ka waada aur ek hi dua,\nHar aane wale kal mein bas A aur F ka saath hamesha bana rahe.\""
+      }
+    ];
+
+    // Connection edges forming a heart-like constellation loop closing back to Star I
+    const constellationEdges = [
+      [0, 1],
+      [1, 2],
+      [2, 3],
+      [3, 4],
+      [4, 5],
+      [5, 6],
+      [6, 0]
+    ];
+
+    let starsData = JSON.parse(JSON.stringify(defaultStarsData));
+    let unlockedStars = new Set();
+    let currentStarIndex = 0;
+
+    // Default "Subha Se Raat Tak" Morning-to-Goodnight Video Call Love Letter
+    const defaultSpecialLetter = {
+      heading: "Subha Se Raat Tak — Sirf Tum ❤️",
+      body: `Meri jaan Dhana, kabhi-kabhi main baith kar sochta hoon ki pichhle 7 mahinon mein meri zindagi kitni khoobsurat ho gayi hai. Aur iski sabse pyari wajah hai hamari roz ki woh chhoti-chhoti aadat—subha ki pehli video call se lekar raat ke sone se pehle ki aakhri video call tak.\n\nSubha jab meri aankh khulti hai aur screen par tumhara neend se bhara hua masoom sa chehra, bikhre hue baal, aur woh pyari si sleepy muskurahat dikhti hai—sach kahoon Dhana, mera poora din wahin ban jaata hai. Chahe kitna bhi kaam ho ya thakan, tumhari ek 'Good morning Bacha' sunte hi saari duniya roshan lagne lagti hai.\n\nPhir din bhar chahe hum kitne bhi busy kyun na hon, beech-beech mein ek-doosre ko dekh lena, chhoti-chhoti baatein share karna, aur bina wajah hansna mujhe har pal yeh ehsaas dilata hai ki tum mere sabse kareeb ho.\n\nAur phir aati hai raat—jab sone se pehle hum phir se video call par aate hain. Din bhar ki saari baatein, halki-halki thakan, aur phir tumhari meethi si awaaz mein 'Goodnight Bacha, love you' sun kar aankhein band karna... aisa lagta hai jaise meelon ki doori gayab ho gayi ho aur tum bilkul mere paas ho.\n\nHappy 7 Months Anniversary, meri cutiy wifey! Dua hai ki hamari yeh subha aur raat ki video calls ek din hamesha ke saath mein badal jayein. I love you hamesha ke liye, Dhana ❤️`
+    };
+
+    let specialLetterData = JSON.parse(JSON.stringify(defaultSpecialLetter));
+
+    // Single Exclusive Video Call Gift Pass Data
+    const defaultVideoGiftData = {
+      title: "Unlimited Video Call & Shayari Pass",
+      description:
+        "Subha ki pehli neend bhari video call se lekar raat ke sone se pehle ki long late-night video call tak—jab bhi meri Dhana ka dil kare, bina kisi time limit ke Bacha sirf tumhara hai, saath mein live romantic shayari aur dher saara pyaar! ❤️"
+    };
+
+    let videoGiftData = JSON.parse(JSON.stringify(defaultVideoGiftData));
+    let isVideoGiftClaimed = false;
+
+    // Restore saved customizations from localStorage if available
+    try {
+      const savedStars = localStorage.getItem("dhana_starry_stars_v1");
+      if (savedStars) {
+        const parsed = JSON.parse(savedStars);
+        if (Array.isArray(parsed) && parsed.length === 7) {
+          starsData = parsed;
+        }
+      }
+      const savedUnlocked = localStorage.getItem("dhana_starry_unlocked_v1");
+      if (savedUnlocked) {
+        unlockedStars = new Set(JSON.parse(savedUnlocked));
+      }
+      const savedLetter = localStorage.getItem("dhana_special_letter_v1");
+      if (savedLetter) {
+        const parsedLetter = JSON.parse(savedLetter);
+        if (parsedLetter && parsedLetter.body) {
+          specialLetterData = parsedLetter;
+        }
+      }
+      const savedGift = localStorage.getItem("dhana_video_gift_v1");
+      if (savedGift) {
+        const parsedGift = JSON.parse(savedGift);
+        if (parsedGift && parsedGift.title) {
+          videoGiftData = parsedGift;
+        }
+      }
+    } catch (err) {
+      console.warn("Storage unavailable:", err);
+    }
+
+    /**
+     * 2. RENDER INTERACTIVE 7-STAR CONSTELLATION SVG
+     */
+    const linesGroup = document.getElementById("constellationLinesGroup");
+    const starsGroup = document.getElementById("constellationStarsGroup");
+    const unlockedCounterEl = document.getElementById("unlockedCounter");
+    const openFinaleDirectBtn = document.getElementById("openFinaleDirectBtn");
+
+    function renderConstellation() {
+      linesGroup.innerHTML = "";
+      starsGroup.innerHTML = "";
+      unlockedCounterEl.textContent = `${unlockedStars.size} / 7`;
+
+      if (unlockedStars.size === 7 || unlockedStars.has(6)) {
+        openFinaleDirectBtn.classList.remove("hidden");
+      }
+
+      // 1. Draw Constellation Lines
+      constellationEdges.forEach(([fromIdx, toIdx]) => {
+        const s1 = starsData[fromIdx];
+        const s2 = starsData[toIdx];
+        const isLit = unlockedStars.has(fromIdx) && unlockedStars.has(toIdx);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", s1.x);
+        line.setAttribute("y1", s1.y);
+        line.setAttribute("x2", s2.x);
+        line.setAttribute("y2", s2.y);
+        line.setAttribute("class", `constellation-line ${isLit ? "lit" : ""}`);
+        linesGroup.appendChild(line);
+      });
+
+      // 2. Draw Interactive Star Nodes
+      starsData.forEach((star, idx) => {
+        const isUnlocked = unlockedStars.has(idx);
+        const isNorth = Boolean(star.isNorthStar);
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", "star-node-group");
+        g.setAttribute("transform", `translate(${star.x}, ${star.y})`);
+        g.setAttribute("role", "button");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("aria-label", `Open ${star.shortLabel}`);
+
+        // Invisible generous touch hit-area for mobile fingers
+        const hitCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        hitCircle.setAttribute("r", "36");
+        hitCircle.setAttribute("fill", "transparent");
+        g.appendChild(hitCircle);
+
+        // Pulsing Radial Halo
+        const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        halo.setAttribute("r", isNorth ? "34" : isUnlocked ? "28" : "22");
+        halo.setAttribute("fill", isNorth ? "url(#northStarGrad)" : "url(#starGlowGrad)");
+        halo.setAttribute("class", "star-halo");
+        g.appendChild(halo);
+
+        // 4-Pointed Diamond Star Sparkle Shape
+        const coreSize = isNorth ? 14 : isUnlocked ? 11 : 9;
+        const starPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const inner = coreSize * 0.28;
+        const d = `M 0 ${-coreSize} Q 0 ${-inner} ${coreSize} 0 Q 0 ${inner} 0 ${coreSize} Q 0 ${inner} ${-coreSize} 0 Q 0 ${-inner} 0 ${-coreSize} Z`;
+        starPath.setAttribute("d", d);
+        starPath.setAttribute("fill", isNorth ? "#FFFFFF" : isUnlocked ? "#FFE49E" : "#F4B8B8");
+        starPath.setAttribute(
+          "style",
+          `filter: drop-shadow(0 0 ${isNorth ? "10px #FFE49E" : "6px #F4B8B8"});`
+        );
+        g.appendChild(starPath);
+
+        // Center Bright Core Dot
+        const centerDot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        centerDot.setAttribute("r", isNorth ? "3.5" : "2.5");
+        centerDot.setAttribute("fill", "#FFFFFF");
+        g.appendChild(centerDot);
+
+        // Star Label Pill Below/Above Star
+        const labelY = star.y < 140 ? -24 : 28;
+        const labelText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        labelText.setAttribute("x", "0");
+        labelText.setAttribute("y", labelY);
+        labelText.setAttribute("text-anchor", "middle");
+        labelText.setAttribute("fill", isUnlocked || isNorth ? "#FFE49E" : "#E0E7FF");
+        labelText.setAttribute("font-size", isNorth ? "13.5" : "12.5");
+        labelText.setAttribute("font-weight", isUnlocked || isNorth ? "600" : "400");
+        labelText.setAttribute("letter-spacing", "0.5");
+        labelText.textContent = `${isUnlocked ? "✦ " : ""}${star.shortLabel}`;
+        g.appendChild(labelText);
+
+        g.addEventListener("click", (e) => {
+          spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 26);
+          openStarModal(idx);
+        });
+
+        starsGroup.appendChild(g);
+      });
+    }
+
+    /**
+     * 3. CELESTIAL CHAPTER MODAL LOGIC
+     */
+    const starModal = document.getElementById("starModal");
+    const starModalPanel = document.getElementById("starModalPanel");
+    const starModalRomanBadge = document.getElementById("starModalRomanBadge");
+    const starModalTitle = document.getElementById("starModalTitle");
+    const starModalBody = document.getElementById("starModalBody");
+    const starModalShayari = document.getElementById("starModalShayari");
+    const grandFinaleBlock = document.getElementById("grandFinaleBlock");
+    const star7WishBox = document.getElementById("star7WishBox");
+    const prevStarBtn = document.getElementById("prevStarBtn");
+    const nextStarBtn = document.getElementById("nextStarBtn");
+
+    function openStarModal(index) {
+      currentStarIndex = index;
+      const star = starsData[index];
+
+      unlockedStars.add(index);
+      try {
+        localStorage.setItem("dhana_starry_unlocked_v1", JSON.stringify([...unlockedStars]));
+      } catch (e) {}
+      renderConstellation();
+
+      starModalRomanBadge.textContent = `✦ Star ${star.roman} • Month ${index + 1}`;
+      starModalTitle.textContent = star.title;
+      starModalBody.textContent = star.body;
+      starModalShayari.textContent = star.shayari;
+
+      // Always keep A ❤️ F Crest visible; highlight gold border & wish box on Star 7
+      grandFinaleBlock.classList.remove("hidden");
+      if (star.isNorthStar || unlockedStars.size === 7) {
+        starModalPanel.classList.remove("celestial-glass");
+        starModalPanel.classList.add("celestial-glass-gold");
+        star7WishBox.classList.remove("hidden");
+        launchShootingStar("Happy 7 Months, Dhana ❤️");
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.45, 45);
+      } else {
+        starModalPanel.classList.add("celestial-glass");
+        starModalPanel.classList.remove("celestial-glass-gold");
+        star7WishBox.classList.add("hidden");
+      }
+
+      prevStarBtn.disabled = index === 0;
+      nextStarBtn.disabled = index === starsData.length - 1;
+
+      starModal.classList.remove("hidden");
+      starModal.classList.add("flex");
+    }
+
+    function closeStarModal() {
+      starModal.classList.add("hidden");
+      starModal.classList.remove("flex");
+    }
+
+    document.getElementById("closeStarModalBtn").addEventListener("click", closeStarModal);
+    starModal.addEventListener("click", (e) => {
+      if (e.target === starModal) closeStarModal();
+    });
+
+    prevStarBtn.addEventListener("click", () => {
+      if (currentStarIndex > 0) openStarModal(currentStarIndex - 1);
+    });
+
+    nextStarBtn.addEventListener("click", () => {
+      if (currentStarIndex < starsData.length - 1) openStarModal(currentStarIndex + 1);
+    });
+
+    openFinaleDirectBtn.addEventListener("click", () => openStarModal(6));
+
+    /**
+     * 4. WEB AUDIO API: AMBIENT CELESTIAL PIANO/SYNTH + CUSTOM SONG PLAYER
+     */
+    let audioCtx = null;
+    let isStarlightMusicOn = false;
+    let ambientLoopTimer = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicBtnIcon = document.getElementById("musicBtnIcon");
+    const musicBtnText = document.getElementById("musicBtnText");
+    const customBgSongAudio = document.getElementById("customBgSongAudio");
+
+    function toggleStarlightMusic() {
+      if (isStarlightMusicOn) {
+        isStarlightMusicOn = false;
+        clearInterval(ambientLoopTimer);
+        if (!customBgSongAudio.paused) {
+          customBgSongAudio.pause();
+        }
+        musicBtnIcon.textContent = "🎵";
+        musicBtnText.textContent = embeddedBgSongName ? `Play: ${embeddedBgSongName}` : "Play Starlight Music";
+      } else {
+        isStarlightMusicOn = true;
+        musicBtnIcon.textContent = "🔊";
+
+        if (embeddedBgSongDataUrl) {
+          customBgSongAudio.src = embeddedBgSongDataUrl;
+          customBgSongAudio.volume = 0.65;
+          customBgSongAudio.play().catch(() => {});
+          musicBtnText.textContent = embeddedBgSongName ? `Playing: ${embeddedBgSongName}` : "Romantic Song On";
+          return;
+        }
+
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        musicBtnText.textContent = "Starlight Music On";
+
+        // Dreamy celestial arpeggio progression (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+        const progressions = [
+          [349.23, 440.0, 523.25, 659.25],
+          [329.63, 392.0, 493.88, 587.33],
+          [293.66, 349.23, 440.0, 523.25],
+          [261.63, 329.63, 392.0, 493.88]
+        ];
+        let barIndex = 0;
+
+        const playCelestialBar = () => {
+          if (!isStarlightMusicOn) return;
+          const chord = progressions[barIndex % progressions.length];
+          chord.forEach((freq, noteIdx) => {
+            setTimeout(() => {
+              if (!isStarlightMusicOn) return;
+              const now = ctx.currentTime;
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now);
+
+              gain.gain.setValueAtTime(0.0005, now);
+              gain.gain.exponentialRampToValueAtTime(0.045, now + 0.15);
+              gain.gain.exponentialRampToValueAtTime(0.0004, now + 2.8);
+
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + 2.9);
+            }, noteIdx * 420);
+          });
+          barIndex++;
+        };
+
+        playCelestialBar();
+        ambientLoopTimer = setInterval(playCelestialBar, 3400);
+      }
+    }
+
+    musicToggleBtn.addEventListener("click", toggleStarlightMusic);
+
+    /**
+     * 5. MAKE A WISH ON A SHOOTING STAR INTERACTION
+     */
+    const wishInput = document.getElementById("wishInput");
+    const launchWishBtn = document.getElementById("launchWishBtn");
+    const wishSentFeedback = document.getElementById("wishSentFeedback");
+
+    launchWishBtn.addEventListener("click", () => {
+      const wishText = wishInput.value.trim() || "A ❤️ F Forever";
+      launchShootingStar(wishText);
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.35, 36);
+      wishSentFeedback.textContent = `🌠 Your wish "${wishText}" has been sent across our starry sky!`;
+      wishSentFeedback.classList.remove("hidden");
+      wishInput.value = "";
+    });
+
+    document.getElementById("shootingStarWishBtn").addEventListener("click", () => {
+      launchShootingStar("A ❤️ F • 7 Months");
+    });
+
+    // Interactive Sparkle Burst on Couple Photo Tap
+    const lovePhotoFrame = document.getElementById("lovePhotoFrame");
+    if (lovePhotoFrame) {
+      lovePhotoFrame.addEventListener("click", (e) => {
+        launchShootingStar("A ❤️ F • Hamari Tasveer");
+        spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight * 0.5, 35);
+      });
+    }
+
+    /**
+     * 6. CUSTOMIZE & DOWNLOAD STANDALONE HTML PANEL
+     */
+    const customizeModal = document.getElementById("customizeModal");
+    const starSelector = document.getElementById("starSelector");
+    const editStarTitle = document.getElementById("editStarTitle");
+    const editStarBody = document.getElementById("editStarBody");
+    const editStarShayari = document.getElementById("editStarShayari");
+    const editSpecialLetterHeading = document.getElementById("editSpecialLetterHeading");
+    const editSpecialLetterText = document.getElementById("editSpecialLetterText");
+    const editVideoGiftTitle = document.getElementById("editVideoGiftTitle");
+    const editVideoGiftDesc = document.getElementById("editVideoGiftDesc");
+    const customizeStatusMsg = document.getElementById("customizeStatusMsg");
+
+    function populateEditor(idx) {
+      const item = starsData[idx];
+      editStarTitle.value = item.title;
+      editStarBody.value = item.body;
+      editStarShayari.value = item.shayari;
+      editSpecialLetterHeading.value = specialLetterData.heading;
+      editSpecialLetterText.value = specialLetterData.body;
+      editVideoGiftTitle.value = videoGiftData.title;
+      editVideoGiftDesc.value = videoGiftData.description;
+    }
+
+    document.getElementById("openCustomizeModalBtn").addEventListener("click", () => {
+      populateEditor(Number(starSelector.value));
+      customizeStatusMsg.classList.add("hidden");
+      customizeModal.classList.remove("hidden");
+      customizeModal.classList.add("flex");
+    });
+
+    document.getElementById("closeCustomizeModalBtn").addEventListener("click", () => {
+      customizeModal.classList.add("hidden");
+      customizeModal.classList.remove("flex");
+    });
+
+    customizeModal.addEventListener("click", (e) => {
+      if (e.target === customizeModal) {
+        customizeModal.classList.add("hidden");
+        customizeModal.classList.remove("flex");
+      }
+    });
+
+    starSelector.addEventListener("change", (e) => populateEditor(Number(e.target.value)));
+
+    document.getElementById("saveEditsBtn").addEventListener("click", () => {
+      const idx = Number(starSelector.value);
+      starsData[idx].title = editStarTitle.value.trim() || starsData[idx].title;
+      starsData[idx].body = editStarBody.value.trim() || starsData[idx].body;
+      starsData[idx].shayari = editStarShayari.value.trim() || starsData[idx].shayari;
+
+      try {
+        localStorage.setItem("dhana_starry_stars_v1", JSON.stringify(starsData));
+      } catch (e) {}
+
+      renderConstellation();
+      customizeStatusMsg.textContent = `✅ Saved updates for Star ${starsData[idx].roman}!`;
+      customizeStatusMsg.classList.remove("hidden");
+    });
+
+    document.getElementById("saveLetterEditBtn").addEventListener("click", () => {
+      specialLetterData.heading = editSpecialLetterHeading.value.trim() || specialLetterData.heading;
+      specialLetterData.body = editSpecialLetterText.value.trim() || specialLetterData.body;
+      try {
+        localStorage.setItem("dhana_special_letter_v1", JSON.stringify(specialLetterData));
+      } catch (e) {}
+      renderSpecialLetterContent(true);
+      customizeStatusMsg.textContent = "✅ Saved updates to your 'Subha Se Raat Tak' Love Letter!";
+      customizeStatusMsg.classList.remove("hidden");
+    });
+
+    document.getElementById("saveGiftEditBtn").addEventListener("click", () => {
+      videoGiftData.title = editVideoGiftTitle.value.trim() || videoGiftData.title;
+      videoGiftData.description = editVideoGiftDesc.value.trim() || videoGiftData.description;
+      try {
+        localStorage.setItem("dhana_video_gift_v1", JSON.stringify(videoGiftData));
+      } catch (e) {}
+      renderVideoGiftPass();
+      customizeStatusMsg.textContent = "✅ Saved updates to your Video Call Gift Pass!";
+      customizeStatusMsg.classList.remove("hidden");
+    });
+
+    // Upload Background Hindi Romantic Song
+    const bgSongAttachStatus = document.getElementById("bgSongAttachStatus");
+    document.getElementById("uploadBgSongInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        embeddedBgSongDataUrl = reader.result;
+        embeddedBgSongName = file.name.replace(/\.[^/.]+$/, "").slice(0, 22);
+        musicBtnText.textContent = `Play: ${embeddedBgSongName}`;
+        bgSongAttachStatus.textContent = `✅ Song "${file.name}" attached! Ab top button dabane par yahi gaana bajega.`;
+        bgSongAttachStatus.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Upload Couple Photo (love_image.jpeg)
+    const lovePhotoAttachStatus = document.getElementById("lovePhotoAttachStatus");
+    document.getElementById("uploadLovePhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        embeddedLovePhotoSrc = reader.result;
+        const imgEl = document.getElementById("coupleLovePhoto");
+        if (imgEl) imgEl.src = embeddedLovePhotoSrc;
+        lovePhotoAttachStatus.textContent = `✅ Photo "${file.name}" attached!`;
+        lovePhotoAttachStatus.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Attach 2 Vertical (9:16) Videos Handler
+    const videoUploadStatus = document.getElementById("videoUploadStatus");
+    [
+      { inputId: "uploadVideo1Input", playerId: "loveVideoPlayer1", num: 1 },
+      { inputId: "uploadVideo2Input", playerId: "loveVideoPlayer2", num: 2 }
+    ].forEach(({ inputId, playerId, num }) => {
+      const inputEl = document.getElementById(inputId);
+      const playerEl = document.getElementById(playerId);
+      if (!inputEl || !playerEl) return;
+
+      inputEl.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const blobUrl = URL.createObjectURL(file);
+        playerEl.src = blobUrl;
+        if (num === 1) embeddedVideo1Src = file.name;
+        if (num === 2) embeddedVideo2Src = file.name;
+        videoUploadStatus.textContent = `✅ Video ${num} ("${file.name}") attached!`;
+        videoUploadStatus.classList.remove("hidden");
+      });
+    });
+
+    // Download Standalone HTML Button
+    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+      let htmlSource = document.documentElement.outerHTML;
+      htmlSource = htmlSource.replace(
+        /let starsData = JSON\.parse\(JSON\.stringify\(defaultStarsData\)\);/,
+        `let starsData = ${JSON.stringify(starsData)};`
+      );
+      htmlSource = htmlSource.replace(
+        /let specialLetterData = JSON\.parse\(JSON\.stringify\(defaultSpecialLetter\)\);/,
+        `let specialLetterData = ${JSON.stringify(specialLetterData)};`
+      );
+      htmlSource = htmlSource.replace(
+        /let videoGiftData = JSON\.parse\(JSON\.stringify\(defaultVideoGiftData\)\);/,
+        `let videoGiftData = ${JSON.stringify(videoGiftData)};`
+      );
+      if (embeddedBgSongDataUrl) {
+        htmlSource = htmlSource.replace(
+          /let embeddedBgSongDataUrl = "love_song\.mp4";/,
+          `let embeddedBgSongDataUrl = ${JSON.stringify(embeddedBgSongDataUrl)};`
+        );
+        htmlSource = htmlSource.replace(
+          /let embeddedBgSongName = "Love Song";/,
+          `let embeddedBgSongName = ${JSON.stringify(embeddedBgSongName)};`
+        );
+      }
+      if (embeddedLovePhotoSrc) {
+        htmlSource = htmlSource.replace(
+          /let embeddedLovePhotoSrc = "love_image\.jpeg";/,
+          `let embeddedLovePhotoSrc = ${JSON.stringify(embeddedLovePhotoSrc)};`
+        );
+      }
+
+      const blob = new Blob(["<!DOCTYPE html>\n" + htmlSource], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Starry_Night_Dhana_AF_7Months.html";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      customizeStatusMsg.textContent = "📥 Downloaded 'Starry_Night_Dhana_AF_7Months.html'! Ready to share with Dhana.";
+      customizeStatusMsg.classList.remove("hidden");
+    });
+
+    // Pause background music automatically when a video plays, and pause other video
+    const allLoveVideos = ["loveVideoPlayer1", "loveVideoPlayer2"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    allLoveVideos.forEach((vid) => {
+      vid.addEventListener("play", () => {
+        allLoveVideos.forEach((other) => {
+          if (other !== vid && !other.paused) other.pause();
+        });
+        if (isStarlightMusicOn) {
+          toggleStarlightMusic();
+        }
+      });
+    });
+
+    /**
+     * 7. COSMOS CANVAS ENGINE: TWINKLING STARS, SHOOTING STARS & SPARKLE BURSTS
+     */
+    const cosmosCanvas = document.getElementById("cosmosCanvas");
+    const ctx = cosmosCanvas.getContext("2d");
+
+    let cw = (cosmosCanvas.width = window.innerWidth);
+    let ch = (cosmosCanvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      cw = cosmosCanvas.width = window.innerWidth;
+      ch = cosmosCanvas.height = window.innerHeight;
+    });
+
+    // Background twinkling starfield
+    const bgStars = Array.from({ length: 135 }, () => ({
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      r: 0.6 + Math.random() * 1.7,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.03,
+      tint: Math.random() > 0.75 ? "#FFE49E" : Math.random() > 0.5 ? "#F4B8B8" : "#FFFFFF"
+    }));
+
+    let shootingStars = [];
+    let sparkleParticles = [];
+
+    function launchShootingStar(wishLabel = "") {
+      shootingStars.push({
+        x: Math.random() * (cw * 0.65) + cw * 0.1,
+        y: Math.random() * (ch * 0.25) + 30,
+        vx: 7 + Math.random() * 4,
+        vy: 3.5 + Math.random() * 2.5,
+        len: 110 + Math.random() * 60,
+        alpha: 1,
+        label: wishLabel
+      });
+    }
+
+    function spawnSparkleBurst(originX, originY, count = 24) {
+      const colors = ["#FFE49E", "#F4B8B8", "#FFFFFF", "#D96B98"];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 4.5;
+        sparkleParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 1.5 + Math.random() * 2.8,
+          alpha: 1,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    // Occasional automatic shooting star every ~9 seconds
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        launchShootingStar("");
+      }
+    }, 9000);
+
+    // Interactive Stardust Sparkles on Tap/Click Anywhere in the Sky
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, input, textarea, select, a")) return;
+      spawnSparkleBurst(e.clientX, e.clientY, 10);
+    });
+
+    /**
+     * 8. SPECIAL LOVE LETTERS REVEAL & FLOATING WHISPERS
+     */
+    const specialLetterHeadingEl = document.getElementById("specialLetterHeading");
+    const letterClosedCover = document.getElementById("letterClosedCover");
+    const letterOpenedBody = document.getElementById("letterOpenedBody");
+    const letterParagraphsContainer = document.getElementById("letterParagraphsContainer");
+
+    function renderSpecialLetterContent(animateLines = true) {
+      specialLetterHeadingEl.textContent = specialLetterData.heading;
+      letterParagraphsContainer.innerHTML = "";
+
+      const paragraphs = specialLetterData.body.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
+      paragraphs.forEach((paraText, idx) => {
+        const p = document.createElement("p");
+        p.className = "letter-paragraph";
+        p.textContent = paraText.trim();
+        letterParagraphsContainer.appendChild(p);
+
+        if (animateLines) {
+          setTimeout(() => {
+            p.classList.add("visible");
+          }, 180 + idx * 420);
+        } else {
+          p.classList.add("visible");
+        }
+      });
+    }
+
+    document.getElementById("unsealLetterBtn").addEventListener("click", () => {
+      letterClosedCover.classList.add("hidden");
+      letterOpenedBody.classList.remove("hidden");
+      renderSpecialLetterContent(true);
+      launchShootingStar("Subha Se Raat Tak • A ❤️ F");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.6, 36);
+    });
+
+    document.getElementById("replayLetterBtn").addEventListener("click", () => {
+      renderSpecialLetterContent(true);
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.6, 22);
+    });
+
+    document.getElementById("letterHeartBurstBtn").addEventListener("click", () => {
+      launchShootingStar("I Love You, Dhana ❤️");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.55, 45);
+    });
+
+    // Trust & Sharing Letter ("Har Khushi Aur Har Dukh Mujhse Share Karna")
+    const trustLetterClosedCover = document.getElementById("trustLetterClosedCover");
+    const trustLetterOpenedBody = document.getElementById("trustLetterOpenedBody");
+    const dhanaPromiseShareBtn = document.getElementById("dhanaPromiseShareBtn");
+    const dhanaPromiseBtnText = document.getElementById("dhanaPromiseBtnText");
+    const trustPromiseFeedback = document.getElementById("trustPromiseFeedback");
+
+    document.getElementById("unsealTrustLetterBtn").addEventListener("click", () => {
+      trustLetterClosedCover.classList.add("hidden");
+      trustLetterOpenedBody.classList.remove("hidden");
+      launchShootingStar("Hamesha Tumhare Saath • A ❤️ F");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.55, 42);
+    });
+
+    if (dhanaPromiseShareBtn) {
+      dhanaPromiseShareBtn.addEventListener("click", () => {
+        dhanaPromiseBtnText.textContent = "✅ Promised! Har Baat Sirf Bacha Se ❤️";
+        trustPromiseFeedback.textContent = "💖 Bacha ko yeh waada bahut pasand aaya! Tum hamesha bina soche sab bata sakti ho.";
+        trustPromiseFeedback.classList.remove("hidden");
+        launchShootingStar("Dhana's Promise • A ❤️ F");
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.6, 45);
+      });
+    }
+
+    // Haq & Bacha Letter ("Main Sirf Aapka Hoon — Apna Haq Jataya Karo")
+    const haqLetterClosedCover = document.getElementById("haqLetterClosedCover");
+    const haqLetterOpenedBody = document.getElementById("haqLetterOpenedBody");
+    const dhanaHaqAcceptBtn = document.getElementById("dhanaHaqAcceptBtn");
+    const dhanaHaqBtnText = document.getElementById("dhanaHaqBtnText");
+    const haqLetterFeedback = document.getElementById("haqLetterFeedback");
+
+    document.getElementById("unsealHaqLetterBtn").addEventListener("click", () => {
+      haqLetterClosedCover.classList.add("hidden");
+      haqLetterOpenedBody.classList.remove("hidden");
+      launchShootingStar("Main Sirf Aapka Hoon • A ❤️ F");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.55, 45);
+    });
+
+    if (dhanaHaqAcceptBtn) {
+      dhanaHaqAcceptBtn.addEventListener("click", () => {
+        dhanaHaqBtnText.textContent = "✅ Promised! Kabhi Baat Band Nahi Karungi ❤️";
+        haqLetterFeedback.textContent = "💖 Bacha ko sukoon mil gaya! Hamesha aise hi apna haq aur zidd dikhati rehna, Dhana.";
+        haqLetterFeedback.classList.remove("hidden");
+        launchShootingStar("A ❤️ F • Hamesha Saath");
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.6, 50);
+      });
+    }
+
+    // Gentle Rotating Romantic Whispers below Constellation
+    const loveWhispers = [
+      "\"Subha ki pehli video call se raat ki aakhri goodnight tak, meri har khushi tum ho...\"",
+      "\"Main sirf aapka hoon Dhana—daanto, gussa karo, par kabhi baat karna band mat karna ❤️\"",
+      "\"Khushi ho ya dukh, har baat bina soche apne Bacha ko bataya karo Dhana ✨\"",
+      "\"7 mahine ho gaye A & F ko, aur har din tumse pyaar aur gehra hota ja raha hai 🌙\""
+    ];
+    let whisperIndex = 0;
+    const floatingWhisperText = document.getElementById("floatingWhisperText");
+    setInterval(() => {
+      if (!floatingWhisperText) return;
+      whisperIndex = (whisperIndex + 1) % loveWhispers.length;
+      floatingWhisperText.style.opacity = "0";
+      setTimeout(() => {
+        floatingWhisperText.textContent = loveWhispers[whisperIndex];
+        floatingWhisperText.style.opacity = "1";
+      }, 350);
+    }, 6500);
+
+    /**
+     * 9. 7 PROMISES UNDER THE STARS & SINGLE EXCLUSIVE VIDEO CALL GIFT BOX
+     */
+    const sevenPromises = [
+      { roman: "I", text: "\"Subha ki pehli video call se raat ki goodnight tak, har din tumhe pehle se zyada pyaar karunga.\"" },
+      { roman: "II", text: "\"Chahe kitni bhi doori ho, tumhe kabhi akela mehsoos nahi hone dunga, meri Dhana.\"" },
+      { roman: "III", text: "\"Tumhari har chhoti-badi khushi aur muskurahat ko hamesha apni pehli priority rakhunga.\"" },
+      { roman: "IV", text: "\"Jab bhi tum udaas ya thaki hui hogi, bina kahe tumhara sukoon ban kar saath khada rahunga.\"" },
+      { roman: "V", text: "\"Har ladai ya narazgi ke baad sabse pehle tumhe pyaar se manaunga, mo cutiy wifey.\"" },
+      { roman: "VI", text: "\"Tumhare har sapne mein tumhara sabse bada cheerleader aur saathi ban kar chalunga.\"" },
+      { roman: "VII", text: "\"Aaj 7 mahine hue hain, aur main waada karta hoon ki A ❤️ F ka yeh saath hamesha bana rahega.\"" }
+    ];
+
+    const promiseOrbsGrid = document.getElementById("promiseOrbsGrid");
+    const activePromiseBadge = document.getElementById("activePromiseBadge");
+    const activePromiseText = document.getElementById("activePromiseText");
+
+    function renderPromiseOrbs(selectedIdx = 0) {
+      if (!promiseOrbsGrid) return;
+      promiseOrbsGrid.innerHTML = "";
+      sevenPromises.forEach((item, idx) => {
+        const isSelected = idx === selectedIdx;
+        const orb = document.createElement("button");
+        orb.type = "button";
+        orb.className = `w-10 h-10 sm:w-11 sm:h-11 rounded-full font-serif font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+          isSelected
+            ? "bg-gradient-to-tr from-nebulaPink to-starGold text-void scale-110 shadow-[0_0_20px_rgba(255,228,158,0.65)]"
+            : "bg-white/[0.07] hover:bg-white/[0.15] border border-starGold/35 text-starGold"
+        }`;
+        orb.textContent = item.roman;
+        orb.setAttribute("aria-label", `Read Promise ${item.roman}`);
+        orb.addEventListener("click", (e) => {
+          renderPromiseOrbs(idx);
+          activePromiseBadge.textContent = `Promise ${item.roman} of VII`;
+          activePromiseText.textContent = item.text;
+          spawnSparkleBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight * 0.65, 16);
+        });
+        promiseOrbsGrid.appendChild(orb);
+      });
+    }
+
+    // Single Exclusive Video Call Gift Pass Logic
+    const giftBoxClosedView = document.getElementById("giftBoxClosedView");
+    const giftBoxOpenedView = document.getElementById("giftBoxOpenedView");
+    const videoGiftTitleEl = document.getElementById("videoGiftTitle");
+    const videoGiftDescriptionEl = document.getElementById("videoGiftDescription");
+    const claimVideoGiftBtn = document.getElementById("claimVideoGiftBtn");
+    const sendGiftToBachaBtn = document.getElementById("sendGiftToBachaBtn");
+    const giftShareFeedback = document.getElementById("giftShareFeedback");
+
+    function renderVideoGiftPass() {
+      if (videoGiftTitleEl) videoGiftTitleEl.textContent = videoGiftData.title;
+      if (videoGiftDescriptionEl) videoGiftDescriptionEl.textContent = videoGiftData.description;
+    }
+
+    function unwrapAnniversaryGiftBox() {
+      giftBoxClosedView.classList.add("hidden");
+      giftBoxOpenedView.classList.remove("hidden");
+      renderVideoGiftPass();
+      launchShootingStar("Exclusive Video Call Pass • A ❤️ F");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.65, 48);
+    }
+
+    document.getElementById("unwrapGiftBtn").addEventListener("click", unwrapAnniversaryGiftBox);
+    document.getElementById("unwrapGiftCtaBtn").addEventListener("click", unwrapAnniversaryGiftBox);
+
+    claimVideoGiftBtn.addEventListener("click", () => {
+      isVideoGiftClaimed = true;
+      claimVideoGiftBtn.innerHTML = "✅ Claimed by Dhana! Unlimited Video Call Unlocked ❤️";
+      claimVideoGiftBtn.classList.remove("from-nebulaPink", "via-rose-500", "to-starGold", "text-void");
+      claimVideoGiftBtn.classList.add("bg-emerald-500/25", "border", "border-emerald-400/60", "text-starGold");
+      launchShootingStar("Video Call Pass Claimed 💖");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.6, 40);
+    });
+
+    sendGiftToBachaBtn.addEventListener("click", () => {
+      const shareMessage = `Happy 7 Months Anniversary Bacha! ❤️ Maine apna exclusive gift pass claim kar liya hai: 📹 "${videoGiftData.title}" — Ab subha se raat tak unlimited video calls aur shayari pakki! (A ❤️ F)`;
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = shareMessage;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(tempArea);
+
+      giftShareFeedback.textContent = "✅ Claimed Video Call Pass message copied! Opening WhatsApp to send to Bacha...";
+      giftShareFeedback.classList.remove("hidden");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.7, 28);
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // Secret Surprise Gift Vault Logic (Unlimited Kisses, Hugs & Dher Saara Pyaar)
+    const secretVaultLockedView = document.getElementById("secretVaultLockedView");
+    const secretVaultOpenedView = document.getElementById("secretVaultOpenedView");
+    const claimSecretTreasureBtn = document.getElementById("claimSecretTreasureBtn");
+    const sendSecretGiftWhatsappBtn = document.getElementById("sendSecretGiftWhatsappBtn");
+    const secretVaultFeedback = document.getElementById("secretVaultFeedback");
+
+    function openSecretSurpriseVault() {
+      secretVaultLockedView.classList.add("hidden");
+      secretVaultOpenedView.classList.remove("hidden");
+      launchShootingStar("Unlimited Kisses & Hugs • A ❤️ F");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.65, 50);
+    }
+
+    document.getElementById("unlockSecretVaultBtn").addEventListener("click", openSecretSurpriseVault);
+    document.getElementById("unlockSecretVaultCtaBtn").addEventListener("click", openSecretSurpriseVault);
+
+    claimSecretTreasureBtn.addEventListener("click", () => {
+      claimSecretTreasureBtn.innerHTML = "✅ Claimed! Unlimited Kisses, Hugs & Pyaar Locked Forever ❤️";
+      claimSecretTreasureBtn.classList.remove("from-nebulaPink", "to-starGold", "text-void");
+      claimSecretTreasureBtn.classList.add("bg-emerald-500/25", "border", "border-emerald-400/60", "text-starGold");
+      secretVaultFeedback.textContent = "💖 Bacha ke account se Unlimited Kisses 💋, Unlimited Hugs 🤗 aur Dher Saara Pyaar Dhana ke naam ho gaya!";
+      secretVaultFeedback.classList.remove("hidden");
+      launchShootingStar("I Love You Mo Cutiy Wifey ❤️");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.6, 48);
+    });
+
+    sendSecretGiftWhatsappBtn.addEventListener("click", () => {
+      const secretMsg = "Bacha! ❤️ Maine apna Secret Surprise Gift Vault khol liya hai—ab mujhe Unlimited Kisses 💋, Unlimited Tight Hugs 🤗 aur tumhara Dher Saara Pyaar chahiye! Happy 7 Months Anniversary (A ❤️ F) 💖";
+      const tempInput = document.createElement("textarea");
+      tempInput.value = secretMsg;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(tempInput);
+
+      secretVaultFeedback.textContent = "✅ Message copied! Opening WhatsApp to send your secret gift claim to Bacha...";
+      secretVaultFeedback.classList.remove("hidden");
+      window.open(`https://wa.me/?text=${encodeURIComponent(secretMsg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // =========================================================================
+    // 10. DHANA'S FEELINGS FOR BACHA (Interactive Note & WhatsApp Share)
+    // =========================================================================
+    const dhanaFeelingsInput = document.getElementById("dhanaFeelingsInput");
+    const saveDhanaFeelingsBtn = document.getElementById("saveDhanaFeelingsBtn");
+    const sendDhanaFeelingsBtn = document.getElementById("sendDhanaFeelingsBtn");
+    const dhanaSavedKeepsakeBox = document.getElementById("dhanaSavedKeepsakeBox");
+    const dhanaSavedFeelingsText = document.getElementById("dhanaSavedFeelingsText");
+    const dhanaFeelingsFeedback = document.getElementById("dhanaFeelingsFeedback");
+
+    function loadSavedDhanaFeelings() {
+      try {
+        const savedNote = localStorage.getItem("dhana_feelings_for_bacha_v1");
+        if (savedNote && savedNote.trim()) {
+          dhanaFeelingsInput.value = savedNote;
+          dhanaSavedFeelingsText.textContent = `"${savedNote.trim()}"`;
+          dhanaSavedKeepsakeBox.classList.remove("hidden");
+        }
+      } catch (err) {}
+    }
+
+    document.querySelectorAll(".feeling-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const promptText = chip.getAttribute("data-prompt") || "";
+        const currentVal = dhanaFeelingsInput.value.trim();
+        dhanaFeelingsInput.value = currentVal ? `${currentVal}\n${promptText}` : promptText;
+        dhanaFeelingsInput.focus();
+      });
+    });
+
+    saveDhanaFeelingsBtn.addEventListener("click", () => {
+      const noteText = dhanaFeelingsInput.value.trim();
+      if (!noteText) {
+        dhanaFeelingsFeedback.textContent = "✨ Pehle upar box mein apne Bacha ke liye kuch pyara sa likho, Dhana!";
+        dhanaFeelingsFeedback.classList.remove("hidden");
+        dhanaFeelingsInput.focus();
+        return;
+      }
+      try {
+        localStorage.setItem("dhana_feelings_for_bacha_v1", noteText);
+      } catch (err) {}
+
+      dhanaSavedFeelingsText.textContent = `"${noteText}"`;
+      dhanaSavedKeepsakeBox.classList.remove("hidden");
+      dhanaFeelingsFeedback.textContent = "💖 Tumhari feelings hamare universe mein hamesha ke liye save ho gayi hain!";
+      dhanaFeelingsFeedback.classList.remove("hidden");
+      launchShootingStar("Dhana ❤️ Bacha Forever");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.65, 42);
+    });
+
+    sendDhanaFeelingsBtn.addEventListener("click", () => {
+      const noteText = dhanaFeelingsInput.value.trim();
+      if (!noteText) {
+        dhanaFeelingsFeedback.textContent = "✨ Pehle upar box mein apni feelings likho, phir Bacha ko bhejo!";
+        dhanaFeelingsFeedback.classList.remove("hidden");
+        dhanaFeelingsInput.focus();
+        return;
+      }
+
+      try {
+        localStorage.setItem("dhana_feelings_for_bacha_v1", noteText);
+      } catch (err) {}
+      dhanaSavedFeelingsText.textContent = `"${noteText}"`;
+      dhanaSavedKeepsakeBox.classList.remove("hidden");
+
+      const fullShareMsg = `Happy 7 Months Anniversary mere Bacha! ❤️\n\nTumhare baare mein meri feelings:\n"${noteText}"\n\n— Tumhari Dhana (A ❤️ F) 💖`;
+      const tempBox = document.createElement("textarea");
+      tempBox.value = fullShareMsg;
+      document.body.appendChild(tempBox);
+      tempBox.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {}
+      document.body.removeChild(tempBox);
+
+      dhanaFeelingsFeedback.textContent = "✅ Tumhari feelings copy ho gayi hain! Opening WhatsApp to send directly to Bacha...";
+      dhanaFeelingsFeedback.classList.remove("hidden");
+      launchShootingStar("Dhana's Love Note Sent 💌");
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.65, 45);
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(fullShareMsg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    // Infinity Love Letter Burst Interaction
+    const infinityLoveBurstBtn = document.getElementById("infinityLoveBurstBtn");
+    if (infinityLoveBurstBtn) {
+      infinityLoveBurstBtn.addEventListener("click", () => {
+        launchShootingStar("I love you mo cuity wifey ❤️💋🤗");
+        setTimeout(() => launchShootingStar("A ❤️ F • Infinity Forever ♾️"), 600);
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.55, 65);
+      });
+    }
+
+    // =========================================================================
+    // 11. CAKE CUTTING & 7-MONTH ANNIVERSARY WISH INTERACTION
+    // =========================================================================
+    const cutAnniversaryCakeBtn = document.getElementById("cutAnniversaryCakeBtn");
+    const cutCakeBtnLabel = document.getElementById("cutCakeBtnLabel");
+    const cakeStageBox = document.getElementById("cakeStageBox");
+    const cakeSliceGroup = document.getElementById("cakeSliceGroup");
+    const cakeCutCelebrationBanner = document.getElementById("cakeCutCelebrationBanner");
+    let isAnniversaryCakeCut = false;
+
+    function triggerAnniversaryCakeCut() {
+      if (!isAnniversaryCakeCut) {
+        isAnniversaryCakeCut = true;
+        document.querySelectorAll(".candle-flame").forEach((fl) => fl.classList.add("blown-out"));
+        if (cakeSliceGroup) cakeSliceGroup.classList.add("cut");
+        if (cakeCutCelebrationBanner) cakeCutCelebrationBanner.classList.remove("hidden");
+        if (cutCakeBtnLabel) cutCakeBtnLabel.textContent = "🎂 Cake Cut! Shower More 7-Month Love ✨";
+      }
+
+      launchShootingStar("Happy 7 Months Anniversary, Dhana! 🎂❤️");
+      setTimeout(() => launchShootingStar("A ❤️ F • Forever & Always 🥂"), 550);
+      spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.5, 75);
+    }
+
+    if (cutAnniversaryCakeBtn) {
+      cutAnniversaryCakeBtn.addEventListener("click", triggerAnniversaryCakeCut);
+    }
+    if (cakeStageBox) {
+      cakeStageBox.addEventListener("click", triggerAnniversaryCakeCut);
+    }
+
+    const shareFullAnniversaryWishBtn = document.getElementById("shareFullAnniversaryWishBtn");
+    const anniversaryWishCopyFeedback = document.getElementById("anniversaryWishCopyFeedback");
+
+    if (shareFullAnniversaryWishBtn) {
+      shareFullAnniversaryWishBtn.addEventListener("click", () => {
+        const fullWishText = `🎂🥂 Happy 7 Months Anniversary, Meri Pyaari Dhana! ❤️🌹\n\nAaj hamare pyaar ke 7 khoobsurat mahine poore ho gaye hain (30 April — 30 November). Subha ki pehli video call se lekar raat ke sone se pehle ki baaton tak, tumne meri zindagi ko sabse khoobsurat bana diya hai. Dua hai ki hamara yeh saath har janam aise hi bana rahe!\n\nI love you mo cuity wifey ❤️💋🤗💖🥰💞✨♾️\n— Tumhara Bacha (A ❤️ F)`;
+
+        const tempEl = document.createElement("textarea");
+        tempEl.value = fullWishText;
+        document.body.appendChild(tempEl);
+        tempEl.select();
+        try {
+          document.execCommand("copy");
+        } catch (err) {}
+        document.body.removeChild(tempEl);
+
+        if (anniversaryWishCopyFeedback) {
+          anniversaryWishCopyFeedback.textContent = "✅ Happy 7 Months Anniversary wish copied! Opening WhatsApp...";
+          anniversaryWishCopyFeedback.classList.remove("hidden");
+        }
+        spawnSparkleBurst(window.innerWidth / 2, window.innerHeight * 0.65, 50);
+        window.open(`https://wa.me/?text=${encodeURIComponent(fullWishText)}`, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    function renderCosmosLoop() {
+      ctx.clearRect(0, 0, cw, ch);
+
+      // 1. Twinkling Background Stars
+      bgStars.forEach((s) => {
+        s.phase += s.speed;
+        const opacity = 0.25 + ((Math.sin(s.phase) + 1) / 2) * 0.75;
+        ctx.save();
+        ctx.globalAlpha = opacity;
+        ctx.fillStyle = s.tint;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 2. Shooting Stars
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.alpha -= 0.014;
+
+        if (st.alpha <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        const tailX = st.x - st.vx * (st.len / 8);
+        const tailY = st.y - st.vy * (st.len / 8);
+
+        const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(255, 228, 158, ${st.alpha})`);
+        grad.addColorStop(0.5, `rgba(244, 184, 184, ${st.alpha * 0.5})`);
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+        ctx.save();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        // Glowing head
+        ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Optional wish caption trailing beside shooting star
+        if (st.label) {
+          ctx.font = 'italic 13px "Cormorant Garamond", serif';
+          ctx.fillStyle = `rgba(255, 228, 158, ${st.alpha})`;
+          ctx.fillText(`✨ ${st.label}`, st.x - 40, st.y - 12);
+        }
+        ctx.restore();
+      }
+
+      // 3. Starlight Sparkle Bursts
+      for (let i = sparkleParticles.length - 1; i >= 0; i--) {
+        const sp = sparkleParticles[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.alpha -= 0.022;
+
+        if (sp.alpha <= 0) {
+          sparkleParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = sp.alpha;
+        ctx.fillStyle = sp.color;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderCosmosLoop);
+    }
+
+    // Start Everything on Window Load (Always starts locked until 0831Dhana is entered)
+    window.onload = function () {
+      const imgEl = document.getElementById("coupleLovePhoto");
+      if (imgEl && embeddedLovePhotoSrc) imgEl.src = embeddedLovePhotoSrc;
+
+      const v1 = document.getElementById("loveVideoPlayer1");
+      const v2 = document.getElementById("loveVideoPlayer2");
+      if (v1 && embeddedVideo1Src) v1.src = embeddedVideo1Src;
+      if (v2 && embeddedVideo2Src) v2.src = embeddedVideo2Src;
+
+      renderConstellation();
+      renderSpecialLetterContent(false);
+      renderPromiseOrbs(0);
+      renderVideoGiftPass();
+      loadSavedDhanaFeelings();
+      renderCosmosLoop();
+
+      if (secretPasswordInput) {
+        secretPasswordInput.value = "";
+        secretPasswordInput.focus();
+      }
+
+      setTimeout(() => launchShootingStar("30 Nov • A ❤️ F"), 1200);
+    };
+  </script>
+</body>
+</html>
